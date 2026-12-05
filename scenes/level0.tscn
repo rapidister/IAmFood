@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ch5njdvstffx8"]
+[gd_scene format=3 uid="uid://bnnjts6cbsd1s"]
 
 [ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_qsrgx"]
 [ext_resource type="PackedScene" uid="uid://cesu66exmpji2" path="res://scenes/main_character.tscn" id="2_2h6oo"]
@@ -43,7 +43,7 @@ position = Vector2(61, 617)
 scale = Vector2(40, 1)
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=288879299]
-position = Vector2(1777, 401)
+position = Vector2(1127, 575)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=1251003003]
 shape = SubResource("RectangleShape2D_5h11f")

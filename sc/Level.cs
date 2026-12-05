@@ -9,7 +9,6 @@ public partial class Level : Node2D
 
 	public override void _Ready()
 	{
-		AddChild(_mainCharacter);
 		_mainCharacter.Position = _spawnPoint.Position;
 		_endTriggerArea.BodyEntered += EndTriggerAreaOnBodyEntered;
 	}
@@ -20,5 +19,7 @@ public partial class Level : Node2D
 	
 	private void EndTriggerAreaOnBodyEntered(Node2D body)
 	{
+		if (body is MainCharacter)
+			LevelManager.ChangeLevel(this);
 	}
 }
