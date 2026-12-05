@@ -17,13 +17,22 @@ public partial class MainCharacter : CharacterBody2D
     private bool _isJumpBufferActive = false;
     private double _jumpBufferCurTime = 0;
     
+    private float _glideGravityMultiplier = 0.15f;
+    private float _startGlideTime = 0.1f;
+    private float _startGlideCurTime = 0;
+
+    
 	public override void _Ready()
 	{
 		_jumpBufferCurTime = _jumpBufferTime;
 	}
 	public override void _Process(double delta)
 	{
-		
+		Move(delta);
+	}
+
+	private void Move(double delta)
+	{
 		Vector2 newVelocity = Velocity;
 		bool isOnFloor = IsOnFloor();
 		
@@ -36,13 +45,24 @@ public partial class MainCharacter : CharacterBody2D
 			if (_coyoteFramesCurTime <= 0)
 				canJump = false;
 			
-			int fallSpeedMultiplier = 1;
-			if (!Input.IsActionPressed("up"))
+			float fallSpeedMultiplier = 1;
+			if (Input.IsActionPressed("glide") && Velocity.Y > 0)
+			{
+
+				if (_startGlideCurTime <= 0)
+					fallSpeedMultiplier = _glideGravityMultiplier;
+				else
+					_startGlideCurTime -= (float)delta;
+			}
+			else if (!Input.IsActionPressed("up"))
 				fallSpeedMultiplier = 2;
 			newVelocity.Y += _fallSpeed * (float)delta * fallSpeedMultiplier;
 		}
 		else
+		{
 			_coyoteFramesCurTime = _coyoteFramesTime;
+			_startGlideCurTime = _startGlideTime;
+		}
 
 		bool jump = false;
 		if (Input.IsActionJustPressed("up"))
