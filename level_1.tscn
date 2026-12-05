@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://kn67f17c6acm"]
+
+[ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_hbghi"]
+[ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="2_hn12h"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_5iqjx"]
+radius = 15.0
+height = 30.0
+
+[node name="level1" type="Node2D" unique_id=1887564393]
+script = ExtResource("1_hbghi")
+
+[node name="PlatformsNode" type="Node2D" parent="." unique_id=730086383]
+
+[node name="Platform1" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("2_hn12h")]
+position = Vector2(100, 400)
+scale = Vector2(2, 1)
+
+[node name="Platform2" parent="PlatformsNode" unique_id=1217298315 instance=ExtResource("2_hn12h")]
+position = Vector2(400, 399)
+
+[node name="Platform3" parent="PlatformsNode" unique_id=1152443506 instance=ExtResource("2_hn12h")]
+position = Vector2(580, 361)
+
+[node name="Platform4" parent="PlatformsNode" unique_id=179257758 instance=ExtResource("2_hn12h")]
+position = Vector2(754, 399)
+
+[node name="Platform5" parent="PlatformsNode" unique_id=865178288 instance=ExtResource("2_hn12h")]
+position = Vector2(990, 397)
+scale = Vector2(2, 1)
+
+[node name="fallingBottle" type="Node2D" parent="." unique_id=1697834622]
+position = Vector2(256, 316)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="fallingBottle" unique_id=506108018]
+mesh = SubResource("SphereMesh_5iqjx")
