@@ -17,14 +17,20 @@ public partial class MainCharacter : CharacterBody2D
     private bool _isJumpBufferActive = false;
     private double _jumpBufferCurTime = 0;
     
-    private float _glideGravityMultiplier = 0.15f;
-    private float _startGlideTime = 0.1f;
+    private float _glideGravityMultiplier = 0.3f;
+    private float _startGlideTime = 0.35f;
     private float _startGlideCurTime = 0;
+    private bool _isGliding = false;
+
+    [Export] private ProgressBar _glidingProgressBar;
 
     
 	public override void _Ready()
 	{
 		_jumpBufferCurTime = _jumpBufferTime;
+		_glidingProgressBar.Visible = false;
+		_glidingProgressBar.MaxValue = _startGlideTime;
+		_glidingProgressBar.Value = 0;
 	}
 	public override void _Process(double delta)
 	{
@@ -45,23 +51,15 @@ public partial class MainCharacter : CharacterBody2D
 			if (_coyoteFramesCurTime <= 0)
 				canJump = false;
 			
-			float fallSpeedMultiplier = 1;
-			if (Input.IsActionPressed("glide") && Velocity.Y > 0)
-			{
+			float fallSpeedMultiplier = FallSpeedMultiplierCalculate(delta, ref newVelocity);
 
-				if (_startGlideCurTime <= 0)
-					fallSpeedMultiplier = _glideGravityMultiplier;
-				else
-					_startGlideCurTime -= (float)delta;
-			}
-			else if (!Input.IsActionPressed("up"))
-				fallSpeedMultiplier = 2;
 			newVelocity.Y += _fallSpeed * (float)delta * fallSpeedMultiplier;
 		}
 		else
 		{
 			_coyoteFramesCurTime = _coyoteFramesTime;
 			_startGlideCurTime = _startGlideTime;
+			_glidingProgressBar.Visible = false;
 		}
 
 		bool jump = false;
@@ -118,6 +116,43 @@ public partial class MainCharacter : CharacterBody2D
 		
 		Velocity = newVelocity;
 		MoveAndSlide();
+	}
+
+	private float FallSpeedMultiplierCalculate(double delta, ref Vector2 newVelocity)
+	{
+		if (!Input.IsActionPressed("glide") && !Input.IsActionPressed("up"))
+			return 2;
+		
+		if(Input.IsActionPressed("glide"))
+			_glidingProgressBar.Visible = true;
+		else
+			_isGliding = false;
+
+		
+		if (Velocity.Y > 0)
+		{
+			if (_startGlideCurTime <= 0)
+			{
+				if (!_isGliding)
+				{ 
+					_glidingProgressBar.Visible = false;
+					_isGliding = true;
+					_glidingProgressBar.Value = 0;
+					newVelocity.Y = 0;
+				}
+				
+			}
+			else
+			{
+				_startGlideCurTime -= (float)delta;
+				_glidingProgressBar.Value = _startGlideTime - _startGlideCurTime;
+			}
+		}
+
+		if (_isGliding)
+			return _glideGravityMultiplier;
+
+		return 1;
 	}
 	
 	

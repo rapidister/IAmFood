@@ -7,8 +7,9 @@ size = Vector2(14, 20)
 
 [sub_resource type="QuadMesh" id="QuadMesh_qwx5o"]
 
-[node name="MainCharacter" type="CharacterBody2D" unique_id=1139569023]
+[node name="MainCharacter" type="CharacterBody2D" unique_id=1139569023 node_paths=PackedStringArray("_glidingProgressBar")]
 script = ExtResource("1_nrcqd")
+_glidingProgressBar = NodePath("GlidingProgressBar")
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=913058204]
 shape = SubResource("RectangleShape2D_dseeu")
@@ -17,3 +18,11 @@ shape = SubResource("RectangleShape2D_dseeu")
 position = Vector2(-4.7683716e-07, 0)
 scale = Vector2(14.000001, 20)
 mesh = SubResource("QuadMesh_qwx5o")
+
+[node name="GlidingProgressBar" type="ProgressBar" parent="." unique_id=112625609]
+modulate = Color(0.9702082, 0.7225563, 0.23175904, 1)
+offset_left = -13.0
+offset_top = -20.0
+offset_right = 13.0
+offset_bottom = -12.0
+show_percentage = false
