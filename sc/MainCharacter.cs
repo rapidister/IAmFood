@@ -5,10 +5,10 @@ public partial class MainCharacter : CharacterBody2D
 {
 
 	[Export] private int _jumpPower = 300;
-	[Export] private int _initialSpeed = 50;
- 	[Export] private int _fallSpeed = 500;
+	[Export] private int _initialSpeed = 90;
+ 	[Export] private int _fallSpeed = 700;
     [Export] private int _speed = 400;
-    [Export] private int _maxSpeed = 200;
+    [Export] private int _maxSpeed = 230;
     [Export] private int _friction = 1300;
     [Export] private double _coyoteFramesTime = 0.11;
     private double _coyoteFramesCurTime = 0;
@@ -99,4 +99,6 @@ public partial class MainCharacter : CharacterBody2D
 		Velocity = newVelocity;
 		MoveAndSlide();
 	}
+	
+	
 }

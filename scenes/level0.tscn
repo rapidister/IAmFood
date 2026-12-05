@@ -39,7 +39,7 @@ position = Vector2(471, 458)
 position = Vector2(294, 520)
 
 [node name="Platform8" parent="PlatformsNode" unique_id=1630646962 instance=ExtResource("3_x1x1l")]
-position = Vector2(53, 633)
+position = Vector2(61, 617)
 scale = Vector2(40, 1)
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=288879299]
