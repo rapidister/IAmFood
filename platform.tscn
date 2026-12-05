@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dqflghcnhjl6t"]
+
+[ext_resource type="Script" uid="uid://djgr022j7im5i" path="res://Platform.cs" id="1_mi635"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(100, 25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5h11f"]
+size = Vector3(100, 25, 1)
+
+[node name="Platform" type="StaticBody2D" unique_id=1573584983]
+script = ExtResource("1_mi635")
+
+[node name="PlatformCollision" type="CollisionShape2D" parent="." unique_id=1558342557]
+shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="PlatformMesh" type="MeshInstance2D" parent="." unique_id=1984374775]
+mesh = SubResource("BoxMesh_5h11f")
