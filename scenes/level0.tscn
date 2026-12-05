@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bnnjts6cbsd1s"]
+[gd_scene format=3 uid="uid://ch5njdvstffx8"]
 
 [ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_u52ul"]
 [ext_resource type="PackedScene" uid="uid://cesu66exmpji2" path="res://scenes/main_character.tscn" id="2_w8frs"]
