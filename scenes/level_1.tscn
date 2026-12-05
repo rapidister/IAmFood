@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://beya17u3olsq0"]
+
+[ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_bswci"]
+[ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="2_rus8k"]
+[ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://falling_bottle.tscn" id="3_rus8k"]
+[ext_resource type="PackedScene" uid="uid://cesu66exmpji2" path="res://scenes/main_character.tscn" id="4_5xbjy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rus8k"]
+size = Vector2(20, 3000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
+size = Vector2(40, 50)
+
+[node name="level1" type="Node2D" unique_id=1887564393 node_paths=PackedStringArray("_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+script = ExtResource("1_bswci")
+_spawnPoint = NodePath("SpawnPoint")
+_endTriggerArea = NodePath("EndTriggerArea")
+_mainCharacter = NodePath("MainCharacter")
+
+[node name="PlatformsNode" type="Node2D" parent="." unique_id=730086383]
+
+[node name="Platform1" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("2_rus8k")]
+position = Vector2(100, 400)
+scale = Vector2(2, 1)
+
+[node name="Platform2" parent="PlatformsNode" unique_id=1217298315 instance=ExtResource("2_rus8k")]
+position = Vector2(400, 399)
+
+[node name="Platform3" parent="PlatformsNode" unique_id=1152443506 instance=ExtResource("2_rus8k")]
+position = Vector2(580, 361)
+
+[node name="Platform4" parent="PlatformsNode" unique_id=179257758 instance=ExtResource("2_rus8k")]
+position = Vector2(754, 399)
+
+[node name="Platform5" parent="PlatformsNode" unique_id=865178288 instance=ExtResource("2_rus8k")]
+position = Vector2(990, 397)
+scale = Vector2(2, 1)
+
+[node name="FallingBottle" parent="." unique_id=1661027612 node_paths=PackedStringArray("_fallTriggerArea") instance=ExtResource("3_rus8k")]
+position = Vector2(272, 231)
+_fallTriggerArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottle" unique_id=1896534651]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallingBottle/FallingBottleTriggerArea" unique_id=1098593948]
+shape = SubResource("RectangleShape2D_rus8k")
+
+[node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
+position = Vector2(1070, 360)
+
+[node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
+shape = SubResource("RectangleShape2D_5xbjy")
+
+[node name="SpawnPoint" type="Node2D" parent="." unique_id=242302881]
+position = Vector2(35, 338)
+
+[node name="MainCharacter" parent="." unique_id=1139569023 instance=ExtResource("4_5xbjy")]
