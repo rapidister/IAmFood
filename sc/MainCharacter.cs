@@ -11,11 +11,15 @@ public partial class MainCharacter : CharacterBody2D
     [Export] private int _maxSpeed = 200;
     [Export] private int _friction = 1300;
     [Export] private double _coyoteFramesTime = 0.11;
-    [Export] private double _coyoteFramesCurTime = 0;
-
-
+    private double _coyoteFramesCurTime = 0;
+    
+    [Export] private double _jumpBufferTime = 0.2;
+    private bool _isJumpBufferActive = false;
+    private double _jumpBufferCurTime = 0;
+    
 	public override void _Ready()
 	{
+		_jumpBufferCurTime = _jumpBufferTime;
 	}
 	public override void _Process(double delta)
 	{
@@ -40,10 +44,36 @@ public partial class MainCharacter : CharacterBody2D
 		else
 			_coyoteFramesCurTime = _coyoteFramesTime;
 
-		if (Input.IsActionJustPressed("up") && canJump)
+		bool jump = false;
+		if (Input.IsActionJustPressed("up"))
+		{
+			if (canJump)
+				jump = true;
+			else
+				_isJumpBufferActive = true;
+		}
+
+		if (_isJumpBufferActive)
+		{
+			if (_jumpBufferCurTime > 0)
+				_jumpBufferCurTime -= delta;
+
+			if (_jumpBufferCurTime <= 0)
+			{
+				_jumpBufferCurTime = _jumpBufferTime;
+				_isJumpBufferActive = false;
+			}
+		}
+
+		if (isOnFloor && _isJumpBufferActive)
+		{
+			_isJumpBufferActive = false;
+			jump = true;
+		}
+
+		if (jump)
 		{
 			newVelocity.Y = -_jumpPower;
-			
 			_coyoteFramesCurTime = 0;
 		}
 			
