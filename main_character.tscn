@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3v6m2p1jumwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dseeu"]
+size = Vector2(14, 20)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qwx5o"]
+
+[node name="MainCharacter" type="CharacterBody2D" unique_id=1139569023]
+
+[node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=913058204]
+shape = SubResource("RectangleShape2D_dseeu")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=587363041]
+position = Vector2(-4.7683716e-07, 0)
+scale = Vector2(14.000001, 20)
+mesh = SubResource("QuadMesh_qwx5o")
