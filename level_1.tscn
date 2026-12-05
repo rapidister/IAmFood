@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_hbghi"]
 [ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="2_hn12h"]
-[ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://falling_bottle.tscn" id="3_hn12h"]
+[ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_hn12h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dseeu"]
 size = Vector2(24, 277)

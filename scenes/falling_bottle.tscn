@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kx6rq5oi615o"]
 
-[ext_resource type="Script" uid="uid://b5rgneqhwunb2" path="res://FallingBottle.cs" id="1_t2fcm"]
+[ext_resource type="Script" uid="uid://b5rgneqhwunb2" path="res://sc/FallingBottle.cs" id="1_t2fcm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qwx5o"]
 radius = 20.0
