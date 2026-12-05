@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://kx6rq5oi615o"]
+
+[ext_resource type="Script" uid="uid://b5rgneqhwunb2" path="res://FallingBottle.cs" id="1_t2fcm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qwx5o"]
+radius = 20.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_dseeu"]
+radius = 20.0
+height = 40.0
+
+[node name="FallingBottle" type="Node2D" unique_id=2024023357 node_paths=PackedStringArray("_collisionArea")]
+script = ExtResource("1_t2fcm")
+_collisionArea = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=714285944]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1111675032]
+shape = SubResource("CircleShape2D_qwx5o")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1194211958]
+mesh = SubResource("SphereMesh_dseeu")
