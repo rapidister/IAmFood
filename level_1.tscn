@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_hbghi"]
 [ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="2_hn12h"]
+[ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://falling_bottle.tscn" id="3_hn12h"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_5iqjx"]
-radius = 15.0
-height = 30.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dseeu"]
+size = Vector2(24, 277)
 
 [node name="level1" type="Node2D" unique_id=1887564393]
 script = ExtResource("1_hbghi")
@@ -29,8 +29,11 @@ position = Vector2(754, 399)
 position = Vector2(990, 397)
 scale = Vector2(2, 1)
 
-[node name="fallingBottle" type="Node2D" parent="." unique_id=1697834622]
-position = Vector2(256, 316)
+[node name="FallingBottle" parent="PlatformsNode" unique_id=2024023357 instance=ExtResource("3_hn12h")]
+position = Vector2(278, 247)
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="fallingBottle" unique_id=506108018]
-mesh = SubResource("SphereMesh_5iqjx")
+[node name="FallngBottleTriggerArea" type="Area2D" parent="PlatformsNode/FallingBottle" unique_id=1151083107]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformsNode/FallingBottle/FallngBottleTriggerArea" unique_id=934948943]
+position = Vector2(-2, 22.5)
+shape = SubResource("RectangleShape2D_dseeu")

@@ -3,46 +3,62 @@ using System;
 
 public partial class FallingBottle : Node2D
 {
-	[Export] private Area2D _fallTriggerArea;
+    [Export] private Area2D _fallTriggerArea;
+    [Export] private Area2D _collisionArea;
 
-	private Timer _fallTimer = new Timer();
-	private float _fallSpeed = 100f;
-	private bool _isFalling = false;
+    private Timer _fallTimer = new Timer();
+    private float _currentSpeed = 0;
+    private float _fallSpeed = 100f;
+    private float _maxSpeed = 800f;
+    private bool _isFalling = false;
 	
-	public override void _Ready()
-	{
-		_fallTriggerArea.BodyEntered += FallTriggerAreaOnBodyEntered;
-		_fallTimer.Timeout += FallTimerOnTimeout;
-	}
+    public override void _Ready()
+    {
+        _fallTriggerArea.BodyEntered += FallTriggerAreaOnBodyEntered;
+        _collisionArea.BodyEntered += CollisionAreaOnBodyEntered;
+        
+        AddChild(_fallTimer);
+        _fallTimer.Timeout += FallTimerOnTimeout;
+    }
 
-	public override void _Process(double delta)
-	{
-		Vector2 position = Position;
+    private void CollisionAreaOnBodyEntered(Node2D body)
+    {
+        //if (body is MainCharacter)
+        //body.DIE;
+        QueueFree();
+    }
+
+    public override void _Process(double delta)
+    {
+        Vector2 position = Position;
 		
-		if (_isFalling)
-			position.Y += _fallSpeed * (float)delta;
-		else
-		{
-			//TODO: shaking sprite to indicate instability
-		}
+        if (_isFalling)
+        {
+            _currentSpeed += Math.Min(_fallSpeed * (float)delta, _maxSpeed);
+            position.Y += _currentSpeed;
+        }
+        else
+        {
+            //TODO: shaking sprite to indicate instability
+        }
 
-		Position = position;
-	}
+        Position = position;
+    }
 	
-	private void FallTriggerAreaOnBodyEntered(Node2D body)
-	{
-		if (body is MainCharacter)
-			StartFall();
-	}
+    private void FallTriggerAreaOnBodyEntered(Node2D body)
+    {
+        if (body is MainCharacter)
+            StartFall();
+    }
 
-	private void StartFall()
-	{
-		_isFalling = true;
-		_fallTimer.Start(5);
-	}
+    private void StartFall()
+    {
+        _isFalling = true;
+        _fallTimer.Start(5);
+    }
 	
-	private void FallTimerOnTimeout()
-	{
-		QueueFree();
-	}
+    private void FallTimerOnTimeout()
+    {
+        QueueFree();
+    }
 }
