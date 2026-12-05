@@ -4,11 +4,12 @@ using System;
 public partial class MainCharacter : CharacterBody2D
 {
 
-	[Export] int _jumpPower = 70;
- 	[Export] int _fallSpeed = 10;
-    [Export] int _speed = 10;
-    [Export] int _maxSpeed = 500;
-    [Export] int _friction = 10;
+	[Export] int _jumpPower = 300;
+	[Export] int _initialSpeed = 50;
+ 	[Export] int _fallSpeed = 500;
+    [Export] int _speed = 400;
+    [Export] int _maxSpeed = 200;
+    [Export] int _friction = 1300;
 
 	public override void _Ready()
 	{
@@ -24,7 +25,13 @@ public partial class MainCharacter : CharacterBody2D
 
 
 		if (!isOnFloor)
-			newVelocity.Y += _fallSpeed * (float)delta;
+		{
+			int fallSpeedMultiplier = 1;
+			if (!Input.IsActionPressed("up"))
+				fallSpeedMultiplier = 2;
+			newVelocity.Y += _fallSpeed * (float)delta * fallSpeedMultiplier;
+		}
+			
 
 		int dir = 0;
 
@@ -35,7 +42,9 @@ public partial class MainCharacter : CharacterBody2D
 
 		if (dir != 0)
 		{
-			if (newVelocity.X < _maxSpeed)
+			if (Math.Abs(newVelocity.X) < _initialSpeed || newVelocity.X * dir < 0)
+				newVelocity.X = _initialSpeed * dir;
+			else if (Math.Abs(newVelocity.X) < _maxSpeed)
 				newVelocity.X += dir * _speed * (float)delta;
 		}
 		else

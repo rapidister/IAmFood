@@ -3,14 +3,14 @@ using System;
 
 public partial class Level : Node2D
 {
-	[Export] private Vector2 _spawnPoint;
+	[Export] private Node2D _spawnPoint;
 	[Export] private Area2D _endTriggerArea;
 	[Export] private MainCharacter _mainCharacter;
 
 	public override void _Ready()
 	{
 		AddChild(_mainCharacter);
-		_mainCharacter.Position = _spawnPoint;
+		_mainCharacter.Position = _spawnPoint.Position;
 		_endTriggerArea.BodyEntered += EndTriggerAreaOnBodyEntered;
 	}
 

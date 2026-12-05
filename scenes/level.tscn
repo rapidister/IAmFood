@@ -1,52 +1,48 @@
 [gd_scene format=3 uid="uid://ch5njdvstffx8"]
 
 [ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_u52ul"]
-[ext_resource type="PackedScene" uid="uid://dmo03wwl75hdy" path="res://platform.tscn" id="2_vonw3"]
-[ext_resource type="PackedScene" uid="uid://b3v6m2p1jumwl" path="res://main_character.tscn" id="3_oi3di"]
+[ext_resource type="PackedScene" uid="uid://cesu66exmpji2" path="res://scenes/main_character.tscn" id="2_w8frs"]
+[ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="3_mx8sn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(40, 50)
 
-[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_mainCharacter")]
+[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_u52ul")
-_spawnPoint = Vector2(100, 450)
+_spawnPoint = NodePath("SpawnPoint")
+_endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
 
-[node name="MainCharacter" parent="." unique_id=1139569023 instance=ExtResource("3_oi3di")]
+[node name="MainCharacter" parent="." unique_id=1139569023 instance=ExtResource("2_w8frs")]
 
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=391617948]
 
-[node name="Platform1" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("2_vonw3")]
-position = Vector2(50, 500)
+[node name="Platform" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("3_mx8sn")]
+position = Vector2(90, 564)
 
-[node name="Platform2" parent="PlatformsNode" unique_id=1031702438 instance=ExtResource("2_vonw3")]
-position = Vector2(250, 475)
+[node name="Platform2" parent="PlatformsNode" unique_id=1847446315 instance=ExtResource("3_mx8sn")]
+position = Vector2(1038, 526)
 
-[node name="Platform3" parent="PlatformsNode" unique_id=500002296 instance=ExtResource("2_vonw3")]
-position = Vector2(450, 425)
-scale = Vector2(0.5, 0.5)
+[node name="Platform3" parent="PlatformsNode" unique_id=1245778775 instance=ExtResource("3_mx8sn")]
+position = Vector2(594, 259)
 
-[node name="Platform4" parent="PlatformsNode" unique_id=712187134 instance=ExtResource("2_vonw3")]
-position = Vector2(457, 280)
-scale = Vector2(0.5, 0.5)
+[node name="Platform4" parent="PlatformsNode" unique_id=427391242 instance=ExtResource("3_mx8sn")]
+position = Vector2(430, 334)
 
-[node name="Platform5" parent="PlatformsNode" unique_id=129186858 instance=ExtResource("2_vonw3")]
-position = Vector2(568, 357)
-scale = Vector2(0.5, 0.5)
+[node name="Platform5" parent="PlatformsNode" unique_id=1370740172 instance=ExtResource("3_mx8sn")]
+position = Vector2(616, 395)
 
-[node name="Platform6" parent="PlatformsNode" unique_id=1887372285 instance=ExtResource("2_vonw3")]
-position = Vector2(600, 203)
+[node name="Platform6" parent="PlatformsNode" unique_id=365570862 instance=ExtResource("3_mx8sn")]
+position = Vector2(471, 458)
 
-[node name="Platform7" parent="PlatformsNode" unique_id=1013851178 instance=ExtResource("2_vonw3")]
-position = Vector2(1321, 438)
-scale = Vector2(2, 1)
+[node name="Platform7" parent="PlatformsNode" unique_id=1538233702 instance=ExtResource("3_mx8sn")]
+position = Vector2(294, 520)
 
-[node name="Platform8" parent="PlatformsNode" unique_id=784883045 instance=ExtResource("2_vonw3")]
-position = Vector2(1697, 438)
-scale = Vector2(2, 1)
-
-[node name="Area2D" type="Area2D" parent="." unique_id=288879299]
+[node name="EndTriggerArea" type="Area2D" parent="." unique_id=288879299]
 position = Vector2(1777, 401)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1251003003]
+[node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=1251003003]
 shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="SpawnPoint" type="Node2D" parent="." unique_id=1903923410]
+position = Vector2(104, 468)

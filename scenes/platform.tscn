@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://dqflghcnhjl6t"]
 
-[ext_resource type="Script" uid="uid://d2ybe8owth1im" path="res://sc/Platform.cs" id="1_mi635"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(100, 25)
 
@@ -9,7 +7,6 @@ size = Vector2(100, 25)
 size = Vector3(100, 25, 1)
 
 [node name="Platform" type="StaticBody2D" unique_id=1573584983]
-script = ExtResource("1_mi635")
 
 [node name="PlatformCollision" type="CollisionShape2D" parent="." unique_id=1558342557]
 shape = SubResource("RectangleShape2D_5h11f")
