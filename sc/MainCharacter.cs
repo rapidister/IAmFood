@@ -4,12 +4,15 @@ using System;
 public partial class MainCharacter : CharacterBody2D
 {
 
-	[Export] int _jumpPower = 300;
-	[Export] int _initialSpeed = 50;
- 	[Export] int _fallSpeed = 500;
-    [Export] int _speed = 400;
-    [Export] int _maxSpeed = 200;
-    [Export] int _friction = 1300;
+	[Export] private int _jumpPower = 300;
+	[Export] private int _initialSpeed = 50;
+ 	[Export] private int _fallSpeed = 500;
+    [Export] private int _speed = 400;
+    [Export] private int _maxSpeed = 200;
+    [Export] private int _friction = 1300;
+    [Export] private double _coyoteFramesTime = 0.11;
+    [Export] private double _coyoteFramesCurTime = 0;
+
 
 	public override void _Ready()
 	{
@@ -20,18 +23,31 @@ public partial class MainCharacter : CharacterBody2D
 		Vector2 newVelocity = Velocity;
 		bool isOnFloor = IsOnFloor();
 		
-		if (Input.IsActionJustPressed("up") && isOnFloor)
-			newVelocity.Y = -_jumpPower;
-
-
+		bool canJump = true;
 		if (!isOnFloor)
 		{
+			if (_coyoteFramesCurTime > 0)
+				_coyoteFramesCurTime -= delta;	
+			
+			if (_coyoteFramesCurTime <= 0)
+				canJump = false;
+			
 			int fallSpeedMultiplier = 1;
 			if (!Input.IsActionPressed("up"))
 				fallSpeedMultiplier = 2;
 			newVelocity.Y += _fallSpeed * (float)delta * fallSpeedMultiplier;
 		}
+		else
+			_coyoteFramesCurTime = _coyoteFramesTime;
+
+		if (Input.IsActionJustPressed("up") && canJump)
+		{
+			newVelocity.Y = -_jumpPower;
 			
+			_coyoteFramesCurTime = 0;
+		}
+			
+		
 
 		int dir = 0;
 
