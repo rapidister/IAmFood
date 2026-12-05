@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cesu66exmpji2"]
 
-[ext_resource type="Script" path="res://scenes/MainCharacter.cs" id="1_48ufq"]
+[ext_resource type="Script" uid="uid://b73d5bin4o0gg" path="res://sc/MainCharacter.cs" id="1_nrcqd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dseeu"]
 size = Vector2(14, 20)
@@ -8,7 +8,7 @@ size = Vector2(14, 20)
 [sub_resource type="QuadMesh" id="QuadMesh_qwx5o"]
 
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1139569023]
-script = ExtResource("1_48ufq")
+script = ExtResource("1_nrcqd")
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=913058204]
 shape = SubResource("RectangleShape2D_dseeu")

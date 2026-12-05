@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqflghcnhjl6t"]
 
-[ext_resource type="Script" uid="uid://djgr022j7im5i" path="res://Platform.cs" id="1_mi635"]
+[ext_resource type="Script" uid="uid://d2ybe8owth1im" path="res://sc/Platform.cs" id="1_mi635"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(100, 25)
