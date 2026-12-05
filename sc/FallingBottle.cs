@@ -3,10 +3,12 @@ using System;
 
 public partial class FallingBottle : Node2D
 {
+    private const float DISAPPEAR_TIMER_DELAY = 3f;
+
     [Export] private Area2D _fallTriggerArea;
     [Export] private Area2D _collisionArea;
-
-    private Timer _fallTimer = new Timer();
+    
+    private Timer _disappearTimer = new Timer();
     private float _currentSpeed = 0;
     private float _fallSpeed = 100f;
     private float _maxSpeed = 800f;
@@ -17,8 +19,8 @@ public partial class FallingBottle : Node2D
         _fallTriggerArea.BodyEntered += FallTriggerAreaOnBodyEntered;
         _collisionArea.BodyEntered += CollisionAreaOnBodyEntered;
         
-        AddChild(_fallTimer);
-        _fallTimer.Timeout += FallTimerOnTimeout;
+        AddChild(_disappearTimer);
+        _disappearTimer.Timeout += FallTimerOnTimeout;
     }
 
     private void CollisionAreaOnBodyEntered(Node2D body)
@@ -54,7 +56,7 @@ public partial class FallingBottle : Node2D
     private void StartFall()
     {
         _isFalling = true;
-        _fallTimer.Start(5);
+        _disappearTimer.Start(5);
     }
 	
     private void FallTimerOnTimeout()
