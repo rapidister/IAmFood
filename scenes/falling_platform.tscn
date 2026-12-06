@@ -18,9 +18,9 @@ _fallTrigger = NodePath("Area2D")
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=501129012]
 mesh = SubResource("BoxMesh_5h11f")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1531383570]
+[node name="FallingPlatformTriggerArea" type="Area2D" parent="." unique_id=1531383570]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=261019073]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallingPlatformTriggerArea" unique_id=261019073]
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_bx8n8")
 
