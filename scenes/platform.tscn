@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://dqflghcnhjl6t"]
 
 [ext_resource type="Texture2D" uid="uid://bnt3e6ufata0a" path="res://tx/platform.png" id="1_ba0x2"]
+[ext_resource type="Script" uid="uid://dm1saesdlx0ng" path="res://scenes/Platform.cs" id="1_nlgqw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(515, 41)
 
-[node name="Platform" type="StaticBody2D" unique_id=1573584983]
+[node name="Platform" type="StaticBody2D" unique_id=1573584983 node_paths=PackedStringArray("_platformShelfSprite", "_platformRoofSprite")]
+script = ExtResource("1_nlgqw")
+_platformShelfSprite = NodePath("PlatformShelfSprite")
+_platformRoofSprite = NodePath("PlatformRoofSprite")
 
 [node name="PlatformCollision" type="CollisionShape2D" parent="." unique_id=1558342557]
 position = Vector2(11.5, -4.5)
