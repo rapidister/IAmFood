@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dqflghcnhjl6t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
-size = Vector2(100, 25)
+size = Vector2(430, 68)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5h11f"]
 size = Vector3(100, 25, 1)
@@ -12,4 +12,6 @@ size = Vector3(100, 25, 1)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="PlatformMesh" type="MeshInstance2D" parent="." unique_id=1984374775]
+position = Vector2(7.6293945e-06, -0.12500381)
+scale = Vector2(4.3, 2.73)
 mesh = SubResource("BoxMesh_5h11f")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b73d5bin4o0gg" path="res://sc/MainCharacter.cs" id="1_udfat"]
 [ext_resource type="Texture2D" uid="uid://ce5bl128n48yi" path="res://tx/idle.png" id="2_tqm6u"]
 [ext_resource type="Texture2D" uid="uid://dvft104uc28u4" path="res://tx/jump_r.png" id="3_k0aba"]
+[ext_resource type="Texture2D" uid="uid://c6s4ph7xc2uo3" path="res://tx/jump_l.png" id="3_ogw1n"]
 [ext_resource type="Texture2D" uid="uid://djpwdo5xnafy2" path="res://tx/walk_l.png" id="4_k0aba"]
 [ext_resource type="Texture2D" uid="uid://bfp8py7s2jt5q" path="res://tx/walk_r.png" id="5_ogw1n"]
 
@@ -43,8 +44,8 @@ atlas = ExtResource("2_tqm6u")
 region = Rect2(5760, 1080, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x6ds7"]
-atlas = ExtResource("3_k0aba")
-region = Rect2(0, 1080, 1920, 1080)
+atlas = ExtResource("3_ogw1n")
+region = Rect2(1920, 1080, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1jtw"]
 atlas = ExtResource("3_k0aba")
@@ -175,7 +176,12 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x6ds7")
+}],
+"loop": 0,
+"name": &"jump_l",
+"speed": 9.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m1jtw")
 }],
@@ -261,7 +267,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dseeu"]
-size = Vector2(77, 157)
+size = Vector2(90, 157)
 
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1631294201 node_paths=PackedStringArray("_glidingProgressBar", "_sprite")]
 script = ExtResource("1_udfat")
@@ -273,16 +279,18 @@ position = Vector2(0, -162)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_dseeu")
 animation = &"jump_r"
-frame_progress = 1.0
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=1120319278]
-position = Vector2(-10.5, -77.5)
+position = Vector2(-17, -77.5)
 shape = SubResource("RectangleShape2D_dseeu")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1550689101]
 modulate = Color(0.86430556, 0.64328074, 0.17536902, 1)
-offset_left = -17.0
-offset_top = -16.0
-offset_right = 11.0
-offset_bottom = -9.0
+offset_left = -115.0
+offset_top = -306.0
+offset_right = 69.0
+offset_bottom = -266.0
 show_percentage = false
+
+[node name="MainCharacterCamera" type="Camera2D" parent="." unique_id=2011400016]
+offset = Vector2(0, -100)

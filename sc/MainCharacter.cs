@@ -4,12 +4,12 @@ using System;
 public partial class MainCharacter : CharacterBody2D
 {
 
-	[Export] private int _jumpPower = 300;
-	[Export] private int _initialSpeed = 90;
- 	[Export] private int _fallSpeed = 700;
-    [Export] private int _speed = 400;
-    [Export] private int _maxSpeed = 230;
-    [Export] private int _friction = 1300;
+	[Export] private int _jumpPower = 600;
+	[Export] private int _initialSpeed = 180;
+ 	[Export] private int _fallSpeed = 1400;
+    [Export] private int _speed = 800;
+    [Export] private int _maxSpeed = 460;
+    [Export] private int _friction = 2600;
     [Export] private double _coyoteFramesTime = 0.11;
     private double _coyoteFramesCurTime = 0;
     
@@ -52,12 +52,18 @@ public partial class MainCharacter : CharacterBody2D
 			dir = 1;
 			if(isOnFloor)
 				_sprite.Play("walk_r");
+			else
+				_sprite.Play("jump_r");
+
 		}
 		else if (Input.IsActionPressed("left"))
 		{
 			dir = -1;
 			if(isOnFloor)
 				_sprite.Play("walk_l");
+			else
+				_sprite.Play("jump_l");
+
 		}
 		else if(isOnFloor)
 			_sprite.Play("idle");
@@ -125,8 +131,6 @@ public partial class MainCharacter : CharacterBody2D
 		{
 			newVelocity.Y = -_jumpPower;
 			_coyoteFramesCurTime = 0;
-			_sprite.Play("jump_r");
-			GD.Print("jump");
 		}
 		
 		Velocity = newVelocity;
