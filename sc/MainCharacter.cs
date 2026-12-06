@@ -153,10 +153,7 @@ public partial class MainCharacter : CharacterBody2D
 		}
 
 		if (_isGliding)
-		{
-			GD.Print("lloolll");
 			return _glideGravityMultiplier;
-		}
 
 		return 1;
 	}
