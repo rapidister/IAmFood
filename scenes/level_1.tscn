@@ -38,7 +38,7 @@ position = Vector2(990, 397)
 scale = Vector2(2, 1)
 
 [node name="FallingPlatform" parent="PlatformsNode" unique_id=386215086 instance=ExtResource("3_4nkto")]
-position = Vector2(1202, 356)
+position = Vector2(848, 344)
 
 [node name="FallingBottle" parent="." unique_id=1661027612 node_paths=PackedStringArray("_fallTriggerArea") instance=ExtResource("3_rus8k")]
 position = Vector2(272, 231)
