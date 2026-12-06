@@ -120,16 +120,19 @@ public partial class MainCharacter : CharacterBody2D
 
 	private float FallSpeedMultiplierCalculate(double delta, ref Vector2 newVelocity)
 	{
-		if (!Input.IsActionPressed("glide") && !Input.IsActionPressed("up"))
+
+		bool pressGlide = Input.IsActionPressed("glide");
+		
+		if (!pressGlide && !Input.IsActionPressed("up"))
 			return 2;
 		
-		if(Input.IsActionPressed("glide"))
+		if(pressGlide)
 			_glidingProgressBar.Visible = true;
 		else
 			_isGliding = false;
 
 		
-		if (Velocity.Y > 0)
+		if (Velocity.Y > 0 && pressGlide)
 		{
 			if (_startGlideCurTime <= 0)
 			{
@@ -150,7 +153,10 @@ public partial class MainCharacter : CharacterBody2D
 		}
 
 		if (_isGliding)
+		{
+			GD.Print("lloolll");
 			return _glideGravityMultiplier;
+		}
 
 		return 1;
 	}
