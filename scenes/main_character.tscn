@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c6s4ph7xc2uo3" path="res://tx/jump_l.png" id="3_ogw1n"]
 [ext_resource type="Texture2D" uid="uid://djpwdo5xnafy2" path="res://tx/walk_l.png" id="4_k0aba"]
 [ext_resource type="Texture2D" uid="uid://bfp8py7s2jt5q" path="res://tx/walk_r.png" id="5_ogw1n"]
+[ext_resource type="Script" uid="uid://muk4v7d5vobj" path="res://scenes/MainCharacterCamera.cs" id="8_d3a2h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6wsqi"]
 atlas = ExtResource("2_0d0nc")
@@ -323,5 +324,8 @@ offset_right = 69.0
 offset_bottom = -266.0
 show_percentage = false
 
-[node name="MainCharacterCamera" type="Camera2D" parent="." unique_id=2011400016]
+[node name="MainCharacterCamera" type="Camera2D" parent="." unique_id=2011400016 node_paths=PackedStringArray("_playerBody")]
 offset = Vector2(0, -100)
+position_smoothing_enabled = true
+script = ExtResource("8_d3a2h")
+_playerBody = NodePath("..")
