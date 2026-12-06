@@ -29,9 +29,6 @@ public partial class FallingBottle : Node2D
 
     private void CollisionAreaOnBodyEntered(Node2D body)
     {
-        if (body is MainCharacter)
-            _level.OnPlayerDeath();
-        
         //TODO: death animation
         QueueFree();
     }

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://boporhur7t20k" path="res://scenes/hand.tscn" id="6_fcfvj"]
+[ext_resource type="PackedScene" uid="uid://cmn7nws0ncv43" path="res://scenes/food.tscn" id="7_pa8r4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
 size = Vector2(40, 50)
@@ -105,3 +106,6 @@ _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallingBottles/FallingBottle2/FallingBottleTriggerArea" unique_id=1455522949]
 shape = SubResource("RectangleShape2D_rus8k")
+
+[node name="Food" parent="." unique_id=734736192 instance=ExtResource("7_pa8r4")]
+position = Vector2(3235, 757)
