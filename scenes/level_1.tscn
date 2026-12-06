@@ -93,3 +93,4 @@ metadata/_edit_use_anchors_ = true
 [node name="Hand" parent="." unique_id=2133182981 node_paths=PackedStringArray("_level") instance=ExtResource("6_fcfvj")]
 position = Vector2(1074, 366)
 _level = NodePath("..")
+_spawnPoint = Vector2(1074, 366)

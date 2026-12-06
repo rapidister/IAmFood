@@ -22,6 +22,8 @@ public partial class Hand : Node2D
 	{
 		AddChild(_disappearTimer);
 		AddChild(_reactivateTimer);
+		_disappearTimer.OneShot = true;
+		_reactivateTimer.OneShot = true;
 		_collisionArea.BodyEntered += CollisionAreaOnBodyEntered;
 		_disappearTimer.Timeout += DisappearTimerOnTimeout;
 		_reactivateTimer.Timeout += Activate;
@@ -32,6 +34,7 @@ public partial class Hand : Node2D
 	private void DisappearTimerOnTimeout()
 	{
 		Visible = false;
+		_isActive = false;
 		Position = _spawnPoint;
 		_reactivateTimer.Start(REAPPEAR_TIME);
 		
