@@ -59,17 +59,18 @@ _isShelfPlatform = false
 position = Vector2(4927, 757)
 
 [node name="Platform9" parent="PlatformsNode" unique_id=1988574990 instance=ExtResource("2_rus8k")]
-position = Vector2(5410, 831)
-
-[node name="Platform10" parent="PlatformsNode" unique_id=690527550 instance=ExtResource("2_rus8k")]
-position = Vector2(6177, 827)
-
-[node name="Platform11" parent="PlatformsNode" unique_id=623883517 instance=ExtResource("2_rus8k")]
-position = Vector2(6916, 840)
+position = Vector2(5389, 755)
 _isShelfPlatform = false
 
+[node name="Platform10" parent="PlatformsNode" unique_id=690527550 instance=ExtResource("2_rus8k")]
+position = Vector2(7160, 1294)
+_isShelfPlatform = false
+
+[node name="Platform11" parent="PlatformsNode" unique_id=623883517 instance=ExtResource("2_rus8k")]
+position = Vector2(8055, 1530)
+
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
-position = Vector2(7125, 663)
+position = Vector2(8249, 1418)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
 position = Vector2(5139, 477)

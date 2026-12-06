@@ -3,7 +3,7 @@ using System;
 
 public partial class Level : Node2D
 {
-	private const int FELL_OUT_OF_THE_MAP_HEIGHT = 1000;
+	private const int FELL_OUT_OF_THE_MAP_HEIGHT = 1650;
 	[Export] private Button _restartLevelButton;
 	[Export] private CanvasLayer _deathScreenLayer;
 	[Export] private Node2D _spawnPoint;

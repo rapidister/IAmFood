@@ -67,31 +67,73 @@ grow_vertical = 2
 text = "Reset"
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1969632598]
-position = Vector2(6424, 770)
+position = Vector2(6403, 481)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=192660496]
 shape = SubResource("RectangleShape2D_1y8me")
 
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=1729149273]
 
-[node name="Platform" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("3_b4j7a")]
+[node name="FallingPlatformNode" type="Node2D" parent="PlatformsNode" unique_id=1892218061]
+
+[node name="FallingPlatform" parent="PlatformsNode/FallingPlatformNode" unique_id=386215086 instance=ExtResource("4_b4j7a")]
+position = Vector2(4401, 926)
+
+[node name="FallingPlatform2" parent="PlatformsNode/FallingPlatformNode" unique_id=1798877906 instance=ExtResource("4_b4j7a")]
+position = Vector2(7041, 1159)
+
+[node name="FallingPlatform3" parent="PlatformsNode/FallingPlatformNode" unique_id=988805632 instance=ExtResource("4_b4j7a")]
+position = Vector2(7468, 1098)
+
+[node name="FallingPlatform4" parent="PlatformsNode/FallingPlatformNode" unique_id=902942934 instance=ExtResource("4_b4j7a")]
+position = Vector2(7830, 986)
+
+[node name="FallingPlatform5" parent="PlatformsNode/FallingPlatformNode" unique_id=1332965950 instance=ExtResource("4_b4j7a")]
+position = Vector2(8153, 773)
+
+[node name="FallingPlatform6" parent="PlatformsNode/FallingPlatformNode" unique_id=1294047083 instance=ExtResource("4_b4j7a")]
+position = Vector2(8479, 584)
+
+[node name="FallingPlatform7" parent="PlatformsNode/FallingPlatformNode" unique_id=1233667650 instance=ExtResource("4_b4j7a")]
+z_index = -1
+position = Vector2(9873, 290)
+
+[node name="regularPlatformNode" type="Node2D" parent="PlatformsNode" unique_id=1925311180]
+
+[node name="Platform" parent="PlatformsNode/regularPlatformNode" unique_id=276172257 instance=ExtResource("3_b4j7a")]
 position = Vector2(247, 649)
-script = null
+_isShelfPlatform = false
 
-[node name="Platform2" parent="PlatformsNode" unique_id=1612170715 instance=ExtResource("3_b4j7a")]
+[node name="Platform2" parent="PlatformsNode/regularPlatformNode" unique_id=1573584983 instance=ExtResource("3_b4j7a")]
 position = Vector2(1148, 550)
-script = null
 
-[node name="Platform3" parent="PlatformsNode" unique_id=536851344 instance=ExtResource("3_b4j7a")]
-position = Vector2(2113, 667)
-script = null
+[node name="Platform3" parent="PlatformsNode/regularPlatformNode" unique_id=1196912131 instance=ExtResource("3_b4j7a")]
+position = Vector2(2113, 665)
 
-[node name="Platform4" parent="PlatformsNode" unique_id=1939919411 instance=ExtResource("3_b4j7a")]
-position = Vector2(3592, 1360)
-script = null
+[node name="Platform4" parent="PlatformsNode/regularPlatformNode" unique_id=2099999991 instance=ExtResource("3_b4j7a")]
+position = Vector2(3569, 1069)
+_isShelfPlatform = false
 
-[node name="FallingPlatform" parent="PlatformsNode" unique_id=386215086 instance=ExtResource("4_b4j7a")]
-position = Vector2(4422, 1215)
+[node name="Platform5" parent="PlatformsNode/regularPlatformNode" unique_id=173731043 instance=ExtResource("3_b4j7a")]
+position = Vector2(5135, 891)
+
+[node name="Platform6" parent="PlatformsNode/regularPlatformNode" unique_id=483556338 instance=ExtResource("3_b4j7a")]
+position = Vector2(6540, 1263)
+_isShelfPlatform = false
+
+[node name="Platform8" parent="PlatformsNode/regularPlatformNode" unique_id=619949523 instance=ExtResource("3_b4j7a")]
+position = Vector2(9007, 764)
+
+[node name="Platform10" parent="PlatformsNode/regularPlatformNode" unique_id=2117305856 instance=ExtResource("3_b4j7a")]
+position = Vector2(9661, 646)
+
+[node name="Platform11" parent="PlatformsNode/regularPlatformNode" unique_id=318375726 instance=ExtResource("3_b4j7a")]
+position = Vector2(10350, 440)
+
+[node name="Platform12" parent="PlatformsNode/regularPlatformNode" unique_id=2145227827 instance=ExtResource("3_b4j7a")]
+z_index = -1
+position = Vector2(9308, 207)
+_isShelfPlatform = false
 
 [node name="FallingBottle" parent="." unique_id=2024023357 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("4_eqxsl")]
 position = Vector2(1000, 109)
