@@ -3,11 +3,8 @@
 [ext_resource type="Script" uid="uid://kr544akhx8fd" path="res://sc/Food.cs" id="1_af40f"]
 [ext_resource type="Texture2D" uid="uid://ne4bullrgsgb" path="res://tx/Food_death.png" id="2_af40f"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_5h11f"]
-size = Vector3(50, 75, 1)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
-size = Vector2(50, 75)
+size = Vector2(100, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_370ap"]
 atlas = ExtResource("2_af40f")
@@ -172,26 +169,29 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
-size = Vector2(50, 50)
+size = Vector2(150, 200)
 
 [node name="Food" type="Node2D" unique_id=734736192 node_paths=PackedStringArray("_getEatenArea", "_animatedSprite")]
 script = ExtResource("1_af40f")
 _getEatenArea = NodePath("GetEatenArea")
 _animatedSprite = NodePath("AnimatedSprite2D")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1246549225]
-mesh = SubResource("BoxMesh_5h11f")
-
 [node name="FoodBody" type="StaticBody2D" parent="." unique_id=742486942]
+position = Vector2(0, -50)
 
 [node name="FoodBodyCollision" type="CollisionShape2D" parent="FoodBody" unique_id=1916922610]
+position = Vector2(-1, -50)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1400767177]
+position = Vector2(7, -109)
+scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_fcfvj")
 animation = &"food_death"
 
 [node name="GetEatenArea" type="Area2D" parent="." unique_id=153003038]
+position = Vector2(0, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GetEatenArea" unique_id=744383207]
+position = Vector2(-1, -50)
 shape = SubResource("RectangleShape2D_bx8n8")
