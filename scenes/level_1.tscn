@@ -7,12 +7,16 @@
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://boporhur7t20k" path="res://scenes/hand.tscn" id="6_fcfvj"]
 [ext_resource type="PackedScene" uid="uid://cmn7nws0ncv43" path="res://scenes/food.tscn" id="7_pa8r4"]
+[ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="8_15mv3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
 size = Vector2(40, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rus8k"]
 size = Vector2(20, 1000)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e3sih"]
+load_path = "res://.godot/imported/background_l1.jpg-102267ce8bf4dc0be5c330a768f1ae23.ctex"
 
 [node name="level1" type="Node2D" unique_id=1887564393 node_paths=PackedStringArray("_restartLevelButton", "_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_bswci")
@@ -121,7 +125,7 @@ text = "Reset"
 [node name="FallingBottles" type="Node2D" parent="." unique_id=285924629]
 
 [node name="FallingBottle" parent="FallingBottles" unique_id=1661027612 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("3_rus8k")]
-position = Vector2(272, 231)
+position = Vector2(334, 331)
 _level = NodePath("../..")
 _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 
@@ -132,7 +136,7 @@ position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="FallingBottle2" parent="FallingBottles" unique_id=2024023357 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("3_rus8k")]
-position = Vector2(3345, 355)
+position = Vector2(3365, 435)
 _level = NodePath("../..")
 _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 
@@ -142,7 +146,7 @@ _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="FallingBottle3" parent="FallingBottles" unique_id=186126263 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("3_rus8k")]
-position = Vector2(7553, 1113)
+position = Vector2(6566, 515)
 _level = NodePath("../..")
 _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 
@@ -155,7 +159,22 @@ shape = SubResource("RectangleShape2D_rus8k")
 [node name="Food" parent="." unique_id=734736192 instance=ExtResource("7_pa8r4")]
 position = Vector2(3747, 686)
 
-[node name="Hand2" parent="." unique_id=685498334 node_paths=PackedStringArray("_level") instance=ExtResource("6_fcfvj")]
-position = Vector2(5582, 643)
-_level = NodePath("..")
-_spawnPoint = Vector2(5582, 643)
+[node name="Background_L1" type="Parallax2D" parent="." unique_id=1229061533]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(730, -422)
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background_L1" unique_id=122162096]
+z_index = -3
+position = Vector2(-845, 506)
+texture = SubResource("CompressedTexture2D_e3sih")
+offset = Vector2(2287, 250)
+
+[node name="Background_L2" type="Parallax2D" parent="." unique_id=940028612]
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(730, -422)
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background_L2" unique_id=1036306002]
+z_index = -3
+position = Vector2(-772, 1108)
+texture = ExtResource("8_15mv3")
+offset = Vector2(2287, 250)
