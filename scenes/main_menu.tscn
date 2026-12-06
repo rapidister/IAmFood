@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://baaexbwhj8pp3"]
 
-[ext_resource type="Script" uid="uid://diw3aplrxtpgj" path="res://scenes/MainMenu.cs" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://diw3aplrxtpgj" path="res://sc/MainMenu.cs" id="1_l6cm7"]
 
 [node name="MainMenu" type="Control" unique_id=861384560 node_paths=PackedStringArray("_startGameButton")]
 layout_mode = 3

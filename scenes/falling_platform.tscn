@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://cibgb3monvtk8"]
+[gd_scene format=3 uid="uid://uoh8y4lv57n4"]
 
-[ext_resource type="Script" uid="uid://cmw88dy3sbxq3" path="res://scenes/FallingPlatform.cs" id="1_l3rcd"]
+[ext_resource type="Script" uid="uid://cmw88dy3sbxq3" path="res://sc/FallingPlatform.cs" id="1_l3rcd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(100, 25)
