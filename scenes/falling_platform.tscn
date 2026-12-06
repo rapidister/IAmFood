@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cibgb3monvtk8"]
 
+[ext_resource type="Script" uid="uid://cmw88dy3sbxq3" path="res://scenes/FallingPlatform.cs" id="1_l3rcd"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(100, 25)
 
@@ -10,6 +12,7 @@ size = Vector3(100, 25, 1)
 size = Vector2(100, 27)
 
 [node name="FallingPlatform" type="Node2D" unique_id=386215086]
+script = ExtResource("1_l3rcd")
 
 [node name="FallingPlatformCollision" type="CollisionShape2D" parent="." unique_id=1396003723]
 shape = SubResource("RectangleShape2D_5h11f")
