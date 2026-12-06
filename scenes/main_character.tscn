@@ -1,43 +1,43 @@
 [gd_scene format=3 uid="uid://dvs1n258w03si"]
 
 [ext_resource type="Script" uid="uid://b73d5bin4o0gg" path="res://sc/MainCharacter.cs" id="1_udfat"]
-[ext_resource type="Texture2D" uid="uid://y3ifruodfu8c" path="res://tx/idle.png" id="2_tqm6u"]
+[ext_resource type="Texture2D" uid="uid://ce5bl128n48yi" path="res://tx/idle.png" id="2_tqm6u"]
 [ext_resource type="Texture2D" uid="uid://bnkjvdqcwpf1a" path="res://tx/walk.png" id="3_e6tc2"]
 [ext_resource type="Texture2D" uid="uid://bog6jh1v0nfjw" path="res://tx/jump.png" id="3_k0aba"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tqm6u"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6tc2"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(0, 0, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e6tc2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0aba"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(1920, 0, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k0aba"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogw1n"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(3840, 0, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ogw1n"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0d0nc"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(5760, 0, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0d0nc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3a2h"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(7680, 0, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d3a2h"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ltrl"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(0, 1080, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0ltrl"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvjf6"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(1920, 1080, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kvjf6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj3w6"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(3840, 1080, 1920, 1080)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hj3w6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_s43vl"]
 atlas = ExtResource("2_tqm6u")
 region = Rect2(5760, 1080, 1920, 1080)
 
@@ -109,9 +109,6 @@ region = Rect2(0, 2160, 1920, 1080)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tqm6u")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_e6tc2")
 }, {
 "duration": 1.0,
@@ -134,6 +131,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hj3w6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s43vl")
 }],
 "loop": 1,
 "name": &"idle",
@@ -199,7 +199,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dseeu"]
-size = Vector2(85, 196)
+size = Vector2(77, 157)
 
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1631294201 node_paths=PackedStringArray("_glidingProgressBar", "_sprite")]
 script = ExtResource("1_udfat")
@@ -207,14 +207,14 @@ _glidingProgressBar = NodePath("ProgressBar")
 _sprite = NodePath("MainCharacterSprite")
 
 [node name="MainCharacterSprite" type="AnimatedSprite2D" parent="." unique_id=159538677]
-position = Vector2(10, -110)
+position = Vector2(0, -162)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_dseeu")
-animation = &"walk"
-frame_progress = 0.7046819
+animation = &"idle"
+frame_progress = 0.8160011
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=1120319278]
-position = Vector2(2.5, -99)
+position = Vector2(-10.5, -77.5)
 shape = SubResource("RectangleShape2D_dseeu")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1550689101]
