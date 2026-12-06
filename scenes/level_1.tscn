@@ -5,15 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://uoh8y4lv57n4" path="res://scenes/falling_platform.tscn" id="3_4nkto"]
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://boporhur7t20k" path="res://scenes/hand.tscn" id="6_fcfvj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rus8k"]
-size = Vector2(20, 3000)
+size = Vector2(20, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
 size = Vector2(40, 50)
 
-[node name="level1" type="Node2D" unique_id=1887564393 node_paths=PackedStringArray("_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+[node name="level1" type="Node2D" unique_id=1887564393 node_paths=PackedStringArray("_restartLevelButton", "_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_bswci")
+_restartLevelButton = NodePath("DeathScreenLayer/DeathScreenControlNode/DeathScreenPanel/LevelResetButton")
+_deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
@@ -33,13 +36,15 @@ position = Vector2(1708, 578)
 position = Vector2(1201, 574)
 _fallTrigger = NodePath("../../FallingBottle/FallingBottleTriggerArea")
 
-[node name="FallingBottle" parent="." unique_id=1661027612 node_paths=PackedStringArray("_fallTriggerArea") instance=ExtResource("3_rus8k")]
+[node name="FallingBottle" parent="." unique_id=1661027612 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("3_rus8k")]
 position = Vector2(272, 231)
+_level = NodePath("..")
 _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottle" unique_id=1896534651]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallingBottle/FallingBottleTriggerArea" unique_id=1098593948]
+position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]

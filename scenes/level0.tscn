@@ -7,8 +7,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(40, 50)
 
-[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_restartLevelButton", "_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_qsrgx")
+_restartLevelButton = NodePath("DeathScreenLayer/DeathScreenControlNode/DeathScreenPanel/LevelResetButton")
+_deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
