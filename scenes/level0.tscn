@@ -7,8 +7,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(40, 50)
 
-[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_restartLevelButton", "_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_qsrgx")
+_restartLevelButton = NodePath("DeathScreenLayer/DeathScreenControlNode/DeathScreenPanel/LevelResetButton")
+_deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
@@ -50,3 +52,28 @@ shape = SubResource("RectangleShape2D_5h11f")
 position = Vector2(102, 486)
 
 [node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("2_2h6oo")]
+
+[node name="DeathScreenLayer" type="CanvasLayer" parent="." unique_id=2082330491]
+visible = false
+
+[node name="DeathScreenControlNode" type="Control" parent="DeathScreenLayer" unique_id=560275382]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathScreenPanel" type="Panel" parent="DeathScreenLayer/DeathScreenControlNode" unique_id=1314658807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelResetButton" type="Button" parent="DeathScreenLayer/DeathScreenControlNode/DeathScreenPanel" unique_id=1139392720]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+metadata/_edit_use_anchors_ = true

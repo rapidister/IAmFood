@@ -20,10 +20,6 @@ public partial class Level : Node2D
 	{
 		LevelManager.Reset(this);
 	}
-
-	public override void _Process(double delta)
-	{
-	}
 	
 	private void EndTriggerAreaOnBodyEntered(Node2D body)
 	{
@@ -33,6 +29,7 @@ public partial class Level : Node2D
 
 	public void OnPlayerDeath()
 	{
+		_mainCharacter.SetProcess(false);
 		_deathScreenLayer.Visible = true;
 		//TODO: call death animation
 	}

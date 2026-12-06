@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://uoh8y4lv57n4" path="res://scenes/falling_platform.tscn" id="3_4nkto"]
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://boporhur7t20k" path="res://scenes/hand.tscn" id="6_fcfvj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rus8k"]
 size = Vector2(20, 200)
@@ -12,8 +13,10 @@ size = Vector2(20, 200)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
 size = Vector2(40, 50)
 
-[node name="level1" type="Node2D" unique_id=1887564393 node_paths=PackedStringArray("_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+[node name="level1" type="Node2D" unique_id=1887564393 node_paths=PackedStringArray("_restartLevelButton", "_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_bswci")
+_restartLevelButton = NodePath("DeathScreenLayer/DeathScreenControlNode/DeathScreenPanel/LevelResetButton")
+_deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
@@ -61,3 +64,32 @@ shape = SubResource("RectangleShape2D_5xbjy")
 position = Vector2(35, 338)
 
 [node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("4_5xbjy")]
+
+[node name="DeathScreenLayer" type="CanvasLayer" parent="." unique_id=661135680]
+visible = false
+
+[node name="DeathScreenControlNode" type="Control" parent="DeathScreenLayer" unique_id=1927117271]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathScreenPanel" type="Panel" parent="DeathScreenLayer/DeathScreenControlNode" unique_id=728964733]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelResetButton" type="Button" parent="DeathScreenLayer/DeathScreenControlNode/DeathScreenPanel" unique_id=1337214443]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Hand" parent="." unique_id=2133182981 node_paths=PackedStringArray("_level") instance=ExtResource("6_fcfvj")]
+position = Vector2(1074, 366)
+_level = NodePath("..")

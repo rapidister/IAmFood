@@ -202,6 +202,7 @@ animations = [{
 size = Vector2(97, 137)
 
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1631294201 node_paths=PackedStringArray("_glidingProgressBar", "_sprite")]
+scale = Vector2(0.3, 0.3)
 script = ExtResource("1_udfat")
 _glidingProgressBar = NodePath("ProgressBar")
 _sprite = NodePath("MainCharacterSprite")

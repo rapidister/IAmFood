@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://boporhur7t20k"]
+
+[ext_resource type="Script" uid="uid://cuwgv04t660xy" path="res://sc/Hand.cs" id="1_u4p2i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5h11f"]
+size = Vector3(20, 20, 1)
+
+[node name="Hand" type="Node2D" unique_id=2133182981 node_paths=PackedStringArray("_collisionArea")]
+script = ExtResource("1_u4p2i")
+_collisionArea = NodePath("HandArea")
+
+[node name="HandArea" type="Area2D" parent="." unique_id=719672551]
+
+[node name="HandAreaCollision" type="CollisionShape2D" parent="HandArea" unique_id=1772287513]
+shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1460318075]
+mesh = SubResource("BoxMesh_5h11f")
