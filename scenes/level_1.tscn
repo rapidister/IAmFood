@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_bswci"]
 [ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="2_rus8k"]
+[ext_resource type="PackedScene" uid="uid://uoh8y4lv57n4" path="res://scenes/falling_platform.tscn" id="3_4nkto"]
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://cesu66exmpji2" path="res://scenes/main_character.tscn" id="4_5xbjy"]
 
@@ -36,6 +37,9 @@ position = Vector2(754, 399)
 position = Vector2(990, 397)
 scale = Vector2(2, 1)
 
+[node name="FallingPlatform" parent="PlatformsNode" unique_id=386215086 instance=ExtResource("3_4nkto")]
+position = Vector2(1202, 356)
+
 [node name="FallingBottle" parent="." unique_id=1661027612 node_paths=PackedStringArray("_fallTriggerArea") instance=ExtResource("3_rus8k")]
 position = Vector2(272, 231)
 _fallTriggerArea = NodePath("FallingBottleTriggerArea")
@@ -46,7 +50,7 @@ _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
-position = Vector2(1070, 360)
+position = Vector2(1286, 291)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
 shape = SubResource("RectangleShape2D_5xbjy")
