@@ -13,7 +13,7 @@ size = Vector2(100, 25)
 
 [node name="FallingPlatform" type="Node2D" unique_id=386215086 node_paths=PackedStringArray("_fallTrigger")]
 script = ExtResource("1_l3rcd")
-_fallTrigger = NodePath("Area2D")
+_fallTrigger = NodePath("FallingPlatformTriggerArea")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=501129012]
 mesh = SubResource("BoxMesh_5h11f")

@@ -5,6 +5,7 @@ public partial class FallingBottle : Node2D
 {
     private const float DISAPPEAR_TIMER_DELAY = 3f;
 
+    [Export] private Level _level;
     [Export] private Area2D _fallTriggerArea;
     [Export] private Area2D _collisionArea;
     
@@ -25,8 +26,9 @@ public partial class FallingBottle : Node2D
 
     private void CollisionAreaOnBodyEntered(Node2D body)
     {
-        //if (body is MainCharacter)
-        //body.DIE;
+        if (body is MainCharacter)
+            _level.OnPlayerDeath();
+        //TODO: death animation
         QueueFree();
     }
 
