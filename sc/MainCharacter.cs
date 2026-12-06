@@ -23,7 +23,9 @@ public partial class MainCharacter : CharacterBody2D
     private bool _isGliding = false;
 
     [Export] private ProgressBar _glidingProgressBar;
-
+    
+    [Export] private AnimatedSprite2D _sprite;
+	
     
 	public override void _Ready()
 	{
@@ -31,6 +33,7 @@ public partial class MainCharacter : CharacterBody2D
 		_glidingProgressBar.Visible = false;
 		_glidingProgressBar.MaxValue = _startGlideTime;
 		_glidingProgressBar.Value = 0;
+		
 	}
 	public override void _Process(double delta)
 	{
@@ -101,11 +104,24 @@ public partial class MainCharacter : CharacterBody2D
 
 		if (Input.IsActionPressed("right"))
 			dir = 1;
-		else if(Input.IsActionPressed("left"))
+		else if (Input.IsActionPressed("left"))
 			dir = -1;
+		else
+			_sprite.Play("idle");
+
+		Vector2 newScale = Scale;
+		if (Input.IsActionJustPressed("left"))
+			newScale.X = -1;
+		else if (Input.IsActionJustPressed("right"))
+			newScale.X = 1;
+		
+		Scale = newScale;
+
 
 		if (dir != 0)
 		{
+			_sprite.Play("walk");
+			
 			if (Math.Abs(newVelocity.X) < _initialSpeed || newVelocity.X * dir < 0)
 				newVelocity.X = _initialSpeed * dir;
 			else if (Math.Abs(newVelocity.X) < _maxSpeed)
