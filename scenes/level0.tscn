@@ -19,24 +19,29 @@ _mainCharacter = NodePath("MainCharacter")
 
 [node name="Platform" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("3_x1x1l")]
 position = Vector2(-42, 587)
+_isShelfPlatform = false
 
 [node name="Platform2" parent="PlatformsNode" unique_id=662987826 instance=ExtResource("3_x1x1l")]
 position = Vector2(5188, 479)
+_isShelfPlatform = false
 
 [node name="Platform3" parent="PlatformsNode" unique_id=654081246 instance=ExtResource("3_x1x1l")]
 position = Vector2(3705, -12)
 
 [node name="Platform4" parent="PlatformsNode" unique_id=1862840882 instance=ExtResource("3_x1x1l")]
 position = Vector2(3179, 111)
+_isShelfPlatform = false
 
 [node name="Platform5" parent="PlatformsNode" unique_id=266796387 instance=ExtResource("3_x1x1l")]
 position = Vector2(2598, 226)
 
 [node name="Platform6" parent="PlatformsNode" unique_id=1245322568 instance=ExtResource("3_x1x1l")]
 position = Vector2(2013, 353)
+_isShelfPlatform = false
 
 [node name="Platform7" parent="PlatformsNode" unique_id=1238359320 instance=ExtResource("3_x1x1l")]
 position = Vector2(1375, 482)
+_isShelfPlatform = false
 
 [node name="Platform8" parent="PlatformsNode" unique_id=1874896496 instance=ExtResource("3_x1x1l")]
 position = Vector2(743, 587)
