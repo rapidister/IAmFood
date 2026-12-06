@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://b5rgneqhwunb2" path="res://sc/FallingBottle.cs" id="1_t2fcm"]
 [ext_resource type="Texture2D" uid="uid://b1pnngpr3e524" path="res://tx/Unnamed.png" id="2_vy7xv"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_qwx5o"]
-radius = 20.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_uioq0"]
 atlas = ExtResource("2_vy7xv")
 region = Rect2(0, 0, 1920, 1080)
@@ -24,12 +21,7 @@ animations = [{
 [node name="FallingBottle" type="Node2D" unique_id=2024023357 node_paths=PackedStringArray("_animatedSprite2D", "_collisionArea")]
 script = ExtResource("1_t2fcm")
 _animatedSprite2D = NodePath("AnimatedSprite2D")
-_collisionArea = NodePath("Area2D")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=714285944]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1111675032]
-shape = SubResource("CircleShape2D_qwx5o")
+_collisionArea = NodePath("")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1302980764]
 position = Vector2(15, -106)
