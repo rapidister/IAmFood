@@ -47,6 +47,7 @@ public partial class FallingPlatform : Node2D
     {
         if (!_isFalling)
             return;
+        
         Vector2 position = Position;
 		
         _currentSpeed += Math.Min(_fallSpeed * (float)delta, _maxSpeed);
