@@ -18,46 +18,46 @@ _mainCharacter = NodePath("MainCharacter")
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=391617948]
 
 [node name="Platform" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("3_x1x1l")]
-position = Vector2(-42, 587)
+position = Vector2(-69, 603)
 _isShelfPlatform = false
 
 [node name="Platform2" parent="PlatformsNode" unique_id=662987826 instance=ExtResource("3_x1x1l")]
-position = Vector2(5188, 479)
+position = Vector2(6335, 696)
 _isShelfPlatform = false
 
 [node name="Platform3" parent="PlatformsNode" unique_id=654081246 instance=ExtResource("3_x1x1l")]
-position = Vector2(3705, -12)
+position = Vector2(4487, 77)
 
 [node name="Platform4" parent="PlatformsNode" unique_id=1862840882 instance=ExtResource("3_x1x1l")]
-position = Vector2(3179, 111)
+position = Vector2(3750, 153)
 _isShelfPlatform = false
 
 [node name="Platform5" parent="PlatformsNode" unique_id=266796387 instance=ExtResource("3_x1x1l")]
-position = Vector2(2598, 226)
+position = Vector2(3032, 345)
 
 [node name="Platform6" parent="PlatformsNode" unique_id=1245322568 instance=ExtResource("3_x1x1l")]
-position = Vector2(2013, 353)
+position = Vector2(2253, 414)
 _isShelfPlatform = false
 
 [node name="Platform7" parent="PlatformsNode" unique_id=1238359320 instance=ExtResource("3_x1x1l")]
-position = Vector2(1375, 482)
+position = Vector2(1453, 477)
 _isShelfPlatform = false
 
 [node name="Platform8" parent="PlatformsNode" unique_id=1874896496 instance=ExtResource("3_x1x1l")]
-position = Vector2(743, 587)
+position = Vector2(685, 528)
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=288879299]
 position = Vector2(1127, 575)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=1251003003]
-position = Vector2(4233, -174)
+position = Vector2(5449, 65)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1903923410]
 position = Vector2(-35, 424)
 
 [node name="MainCharacter" parent="." unique_id=1631294201 node_paths=PackedStringArray("_level") instance=ExtResource("2_2h6oo")]
-position = Vector2(-360, 499)
+position = Vector2(86, 486)
 _level = NodePath("..")
 
 [node name="DeathScreenLayer" type="CanvasLayer" parent="." unique_id=45834964]

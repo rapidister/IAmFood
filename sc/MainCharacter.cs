@@ -4,11 +4,11 @@ using System;
 public partial class MainCharacter : CharacterBody2D
 {
 
-	[Export] private int _jumpPower = 600;
+	[Export] private int _jumpPower = 800;
 	[Export] private int _initialSpeed = 180;
  	[Export] private int _fallSpeed = 1400;
-    [Export] private int _speed = 800;
-    [Export] private int _maxSpeed = 460;
+    [Export] private int _speed = 350;
+    [Export] private int _maxSpeed = 600;
     [Export] private int _friction = 2600;
     [Export] private double _coyoteFramesTime = 0.11;
     private double _coyoteFramesCurTime = 0;
