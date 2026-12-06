@@ -1,17 +1,24 @@
 [gd_scene format=3 uid="uid://dqflghcnhjl6t"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
-size = Vector2(430, 68)
+[ext_resource type="Texture2D" uid="uid://bnt3e6ufata0a" path="res://tx/platform.png" id="1_ba0x2"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_5h11f"]
-size = Vector3(100, 25, 1)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(515, 41)
 
 [node name="Platform" type="StaticBody2D" unique_id=1573584983]
 
 [node name="PlatformCollision" type="CollisionShape2D" parent="." unique_id=1558342557]
+position = Vector2(11.5, -4.5)
 shape = SubResource("RectangleShape2D_5h11f")
 
-[node name="PlatformMesh" type="MeshInstance2D" parent="." unique_id=1984374775]
-position = Vector2(7.6293945e-06, -0.12500381)
-scale = Vector2(4.3, 2.73)
-mesh = SubResource("BoxMesh_5h11f")
+[node name="PlatformShelfSprite" type="Sprite2D" parent="." unique_id=912729646]
+z_index = -1
+position = Vector2(8, -58)
+rotation = -0.034906585
+texture = ExtResource("1_ba0x2")
+
+[node name="PlatformRoofSprite" type="Sprite2D" parent="." unique_id=62850877]
+visible = false
+z_index = -1
+position = Vector2(-3, 193)
+texture = ExtResource("1_ba0x2")
