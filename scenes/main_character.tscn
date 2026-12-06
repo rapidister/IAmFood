@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b73d5bin4o0gg" path="res://sc/MainCharacter.cs" id="1_udfat"]
 [ext_resource type="Texture2D" uid="uid://y3ifruodfu8c" path="res://tx/idle.png" id="2_tqm6u"]
 [ext_resource type="Texture2D" uid="uid://bnkjvdqcwpf1a" path="res://tx/walk.png" id="3_e6tc2"]
+[ext_resource type="Texture2D" uid="uid://bog6jh1v0nfjw" path="res://tx/jump.png" id="3_k0aba"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tqm6u"]
 atlas = ExtResource("2_tqm6u")
@@ -38,6 +39,26 @@ region = Rect2(3840, 1080, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hj3w6"]
 atlas = ExtResource("2_tqm6u")
+region = Rect2(5760, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6ds7"]
+atlas = ExtResource("3_k0aba")
+region = Rect2(7680, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1jtw"]
+atlas = ExtResource("3_k0aba")
+region = Rect2(0, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wsqi"]
+atlas = ExtResource("3_k0aba")
+region = Rect2(1920, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p53c1"]
+atlas = ExtResource("3_k0aba")
+region = Rect2(3840, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3rqm"]
+atlas = ExtResource("3_k0aba")
 region = Rect2(5760, 1080, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hodpe"]
@@ -120,6 +141,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_x6ds7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1jtw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wsqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p53c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3rqm")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_hodpe")
 }, {
 "duration": 1.0,
@@ -169,8 +210,8 @@ _sprite = NodePath("MainCharacterSprite")
 position = Vector2(1, -132)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_dseeu")
-animation = &"walk"
-frame_progress = 0.9513331
+animation = &"jump"
+frame_progress = 0.9234928
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=1120319278]
 position = Vector2(-3.5, -69.5)
