@@ -4,12 +4,12 @@ using System;
 public partial class MainCharacter : CharacterBody2D
 {
 
-	[Export] private int _jumpPower = 300;
-	[Export] private int _initialSpeed = 90;
- 	[Export] private int _fallSpeed = 700;
-    [Export] private int _speed = 400;
-    [Export] private int _maxSpeed = 230;
-    [Export] private int _friction = 1300;
+	[Export] private int _jumpPower = 600;
+	[Export] private int _initialSpeed = 180;
+ 	[Export] private int _fallSpeed = 1400;
+    [Export] private int _speed = 800;
+    [Export] private int _maxSpeed = 460;
+    [Export] private int _friction = 2600;
     [Export] private double _coyoteFramesTime = 0.11;
     private double _coyoteFramesCurTime = 0;
     
@@ -44,6 +44,41 @@ public partial class MainCharacter : CharacterBody2D
 	{
 		Vector2 newVelocity = Velocity;
 		bool isOnFloor = IsOnFloor();
+		
+		int dir = 0;
+
+		if (Input.IsActionPressed("right"))
+		{
+			dir = 1;
+			if(isOnFloor)
+				_sprite.Play("walk_r");
+			else
+				_sprite.Play("jump_r");
+
+		}
+		else if (Input.IsActionPressed("left"))
+		{
+			dir = -1;
+			if(isOnFloor)
+				_sprite.Play("walk_l");
+			else
+				_sprite.Play("jump_l");
+
+		}
+		else if(isOnFloor)
+			_sprite.Play("idle");
+		
+
+		if (dir != 0)
+		{
+			
+			if (Math.Abs(newVelocity.X) < _initialSpeed || newVelocity.X * dir < 0)
+				newVelocity.X = _initialSpeed * dir;
+			else if (Math.Abs(newVelocity.X) < _maxSpeed)
+				newVelocity.X += dir * _speed * (float)delta;
+		}
+		else
+			newVelocity.X = Mathf.MoveToward(newVelocity.X, 0, _friction * (float)delta);				
 		
 		bool canJump = true;
 		if (!isOnFloor)
@@ -97,38 +132,6 @@ public partial class MainCharacter : CharacterBody2D
 			newVelocity.Y = -_jumpPower;
 			_coyoteFramesCurTime = 0;
 		}
-			
-		
-
-		int dir = 0;
-
-		if (Input.IsActionPressed("right"))
-			dir = 1;
-		else if (Input.IsActionPressed("left"))
-			dir = -1;
-		else
-			_sprite.Play("idle");
-
-		Vector2 newScale = Scale;
-		if (Input.IsActionJustPressed("left"))
-			newScale.X = -1;
-		else if (Input.IsActionJustPressed("right"))
-			newScale.X = 1;
-		
-		Scale = newScale;
-
-
-		if (dir != 0)
-		{
-			_sprite.Play("walk");
-			
-			if (Math.Abs(newVelocity.X) < _initialSpeed || newVelocity.X * dir < 0)
-				newVelocity.X = _initialSpeed * dir;
-			else if (Math.Abs(newVelocity.X) < _maxSpeed)
-				newVelocity.X += dir * _speed * (float)delta;
-		}
-		else
-			newVelocity.X = Mathf.MoveToward(newVelocity.X, 0, _friction * (float)delta);				
 		
 		Velocity = newVelocity;
 		MoveAndSlide();
