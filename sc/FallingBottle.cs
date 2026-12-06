@@ -5,6 +5,7 @@ public partial class FallingBottle : Node2D
 {
     private const float DISAPPEAR_TIMER_DELAY = 3f;
 
+    [Export] private AnimatedSprite2D _animatedSprite2D;
     [Export] private Level _level;
     [Export] private Area2D _fallTriggerArea;
     [Export] private Area2D _collisionArea;
@@ -22,6 +23,8 @@ public partial class FallingBottle : Node2D
         
         AddChild(_disappearTimer);
         _disappearTimer.Timeout += FallTimerOnTimeout;
+        
+        //_animatedSprite2D.Play("idle");
     }
 
     private void CollisionAreaOnBodyEntered(Node2D body)
@@ -43,7 +46,7 @@ public partial class FallingBottle : Node2D
         }
         else
         {
-            //TODO: shaking sprite to indicate instability
+            //_animatedSprite2D.Play("falling");
         }
 
         Position = position;
@@ -51,14 +54,15 @@ public partial class FallingBottle : Node2D
 	
     private void FallTriggerAreaOnBodyEntered(Node2D body)
     {
-        if (body is MainCharacter)
-            StartFall();
+        if (body is MainCharacter mainCharacter)
+            StartFalling(mainCharacter);
     }
 
-    private void StartFall()
+    private void StartFalling(MainCharacter mainCharacter)
     {
         _isFalling = true;
         _disappearTimer.Start(5);
+        mainCharacter.hitByABottle(this);
     }
 	
     private void FallTimerOnTimeout()

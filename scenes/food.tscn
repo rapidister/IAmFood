@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmn7nws0ncv43"]
 
-[ext_resource type="Script" uid="uid://kr544akhx8fd" path="res://Food.cs" id="1_8txok"]
-[ext_resource type="Texture2D" uid="uid://ce5bl128n48yi" path="res://tx/idle.png" id="2_pohk7"]
+[ext_resource type="Script" uid="uid://kr544akhx8fd" path="res://sc/Food.cs" id="1_af40f"]
+[ext_resource type="Texture2D" uid="uid://ce5bl128n48yi" path="res://tx/idle.png" id="2_370ap"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_5h11f"]
 size = Vector3(50, 75, 1)
@@ -10,23 +10,23 @@ size = Vector3(50, 75, 1)
 size = Vector2(50, 75)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q6vj8"]
-atlas = ExtResource("2_pohk7")
+atlas = ExtResource("2_370ap")
 region = Rect2(0, 0, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8piq"]
-atlas = ExtResource("2_pohk7")
+atlas = ExtResource("2_370ap")
 region = Rect2(1920, 0, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5fm71"]
-atlas = ExtResource("2_pohk7")
+atlas = ExtResource("2_370ap")
 region = Rect2(3840, 0, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lu35j"]
-atlas = ExtResource("2_pohk7")
+atlas = ExtResource("2_370ap")
 region = Rect2(5760, 0, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kktf7"]
-atlas = ExtResource("2_pohk7")
+atlas = ExtResource("2_370ap")
 region = Rect2(7680, 0, 1920, 1080)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pohk7"]
@@ -53,7 +53,7 @@ animations = [{
 }]
 
 [node name="Food" type="Node2D" unique_id=734736192 node_paths=PackedStringArray("_animatedSprite")]
-script = ExtResource("1_8txok")
+script = ExtResource("1_af40f")
 _animatedSprite = NodePath("AnimatedSprite2D")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1246549225]

@@ -52,13 +52,9 @@ public partial class MainCharacter : CharacterBody2D
 		{
 			_bottlesKillCurTime += delta;
 			if (_bottlesKillCurTime >= _bottlesKillTime)
-			{
-				KillPlayer();
 				_level.OnPlayerDeath();
-			}
 
-			if (Input.IsActionJustPressed("sweep_attack"))
-			{
+			if (Input.IsActionJustPressed("sweep_attack")) {
 				_hitByABottle = false;
 				_bottlesKillCurTime = 0;
 				// TODO: kill fallingBottle

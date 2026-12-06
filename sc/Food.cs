@@ -18,10 +18,12 @@ public partial class Food : Node2D
 	public void Eat()
 	{
 		_hp -= 1;
+		
 		if (_hp <= 0) {
 			QueueFree();
 			return;
 		}
+		
 		_animatedSprite.Animation = _frames[_hp];
 	}
 }

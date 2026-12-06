@@ -28,3 +28,5 @@ shape = SubResource("RectangleShape2D_bx8n8")
 
 [node name="FallingPlatformCollision" type="CollisionShape2D" parent="FallingPlatformBody" unique_id=1396003723]
 shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2053318799]
