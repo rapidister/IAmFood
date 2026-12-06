@@ -25,7 +25,16 @@ public partial class MainCharacter : CharacterBody2D
     [Export] private ProgressBar _glidingProgressBar;
     
     [Export] private AnimatedSprite2D _sprite;
-	
+    
+    private bool _alive = true;
+
+    [Export] private Level _level;
+
+    private bool _hitByABottle = false;
+    [Export] private double _bottlesKillTime = 3;
+    private double _bottlesKillCurTime = 0;
+    private FallingBottle _lastFallingBottle;
+    
     
 	public override void _Ready()
 	{
@@ -38,10 +47,30 @@ public partial class MainCharacter : CharacterBody2D
 	public override void _Process(double delta)
 	{
 		Move(delta);
+
+		if (_hitByABottle)
+		{
+			_bottlesKillCurTime += delta;
+			if (_bottlesKillCurTime >= _bottlesKillTime)
+			{
+				KillPlayer();
+				_level.OnPlayerDeath();
+			}
+
+			if (Input.IsActionJustPressed("sweep_attack"))
+			{
+				_hitByABottle = false;
+				_bottlesKillCurTime = 0;
+				// TODO: kill fallingBottle
+			}
+		}
 	}
 
 	private void Move(double delta)
 	{
+		if(!_alive)
+			return;
+		
 		Vector2 newVelocity = Velocity;
 		bool isOnFloor = IsOnFloor();
 		
@@ -175,6 +204,18 @@ public partial class MainCharacter : CharacterBody2D
 			return _glideGravityMultiplier;
 
 		return 1;
+	}
+
+	public void KillPlayer()
+	{
+		_sprite.Play("death");
+		_alive = false;
+	}
+
+	public void hitByABottle(FallingBottle fallingBottle)
+	{
+		_hitByABottle = true;
+		_lastFallingBottle = fallingBottle;
 	}
 	
 	
