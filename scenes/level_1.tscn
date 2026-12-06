@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rus8k"]
-size = Vector2(20, 3000)
+size = Vector2(20, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
 size = Vector2(40, 50)
@@ -48,6 +48,7 @@ _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottle" unique_id=1896534651]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallingBottle/FallingBottleTriggerArea" unique_id=1098593948]
+position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]

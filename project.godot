@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="IAmFood"
-run/main_scene="uid://baaexbwhj8pp3"
+run/main_scene="uid://kn67f17c6acm"
 config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.svg"
 
