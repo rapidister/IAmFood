@@ -31,19 +31,34 @@ position = Vector2(697, 578)
 position = Vector2(-59, 578)
 
 [node name="Platform4" parent="PlatformsNode" unique_id=179257758 instance=ExtResource("2_rus8k")]
-position = Vector2(1708, 578)
+position = Vector2(1677, 575)
+_isShelfPlatform = false
 
 [node name="FallingPlatform" parent="PlatformsNode" unique_id=386215086 instance=ExtResource("3_4nkto")]
 position = Vector2(1201, 574)
 
 [node name="Platform5" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("2_rus8k")]
-position = Vector2(3033, 837)
+position = Vector2(3033, 830)
+_isShelfPlatform = false
 
 [node name="Platform6" parent="PlatformsNode" unique_id=1740694382 instance=ExtResource("2_rus8k")]
-position = Vector2(3627, 706)
+position = Vector2(3740, 725)
 
 [node name="Platform7" parent="PlatformsNode" unique_id=1797546153 instance=ExtResource("2_rus8k")]
-position = Vector2(3029, 546)
+position = Vector2(2394, 646)
+
+[node name="Platform8" parent="PlatformsNode" unique_id=1776310128 instance=ExtResource("2_rus8k")]
+position = Vector2(4445, 778)
+_isShelfPlatform = false
+
+[node name="FallingPlatform2" parent="PlatformsNode" unique_id=1493249084 instance=ExtResource("3_4nkto")]
+position = Vector2(4927, 757)
+
+[node name="Platform9" parent="PlatformsNode" unique_id=1988574990 instance=ExtResource("2_rus8k")]
+position = Vector2(5410, 831)
+
+[node name="Platform10" parent="PlatformsNode" unique_id=690527550 instance=ExtResource("2_rus8k")]
+position = Vector2(6177, 827)
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
 position = Vector2(1286, 291)
@@ -108,4 +123,4 @@ _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="Food" parent="." unique_id=734736192 instance=ExtResource("7_pa8r4")]
-position = Vector2(3274, 813)
+position = Vector2(3148, 706)
