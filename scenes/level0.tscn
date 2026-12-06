@@ -16,7 +16,7 @@ _mainCharacter = NodePath("MainCharacter")
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=391617948]
 
 [node name="Platform" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("3_x1x1l")]
-position = Vector2(90, 564)
+position = Vector2(142, 540)
 
 [node name="Platform2" parent="PlatformsNode" unique_id=1847446315 instance=ExtResource("3_x1x1l")]
 position = Vector2(1038, 526)
@@ -50,3 +50,4 @@ shape = SubResource("RectangleShape2D_5h11f")
 position = Vector2(102, 486)
 
 [node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("2_2h6oo")]
+position = Vector2(-45, 485)
