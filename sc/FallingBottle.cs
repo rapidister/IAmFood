@@ -31,6 +31,7 @@ public partial class FallingBottle : Node2D
     {
         if (body is MainCharacter)
             _level.OnPlayerDeath();
+        
         //TODO: death animation
         QueueFree();
     }
