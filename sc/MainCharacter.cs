@@ -78,6 +78,8 @@ public partial class MainCharacter : CharacterBody2D
 			dir = 1;
 			if(isOnFloor)
 				_sprite.Play("walk_r");
+			else if(_isGliding)
+				_sprite.Play("glid_r");
 			else
 				_sprite.Play("jump_r");
 
@@ -87,6 +89,8 @@ public partial class MainCharacter : CharacterBody2D
 			dir = -1;
 			if(isOnFloor)
 				_sprite.Play("walk_l");
+			else if(_isGliding)
+				_sprite.Play("glid_l");
 			else
 				_sprite.Play("jump_l");
 

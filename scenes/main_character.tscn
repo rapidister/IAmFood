@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://dvs1n258w03si"]
 
 [ext_resource type="Script" uid="uid://b73d5bin4o0gg" path="res://sc/MainCharacter.cs" id="1_udfat"]
+[ext_resource type="Texture2D" uid="uid://blwn3l4rx766" path="res://tx/glid_l.png" id="2_0d0nc"]
 [ext_resource type="Texture2D" uid="uid://ce5bl128n48yi" path="res://tx/idle.png" id="2_tqm6u"]
 [ext_resource type="Texture2D" uid="uid://dvft104uc28u4" path="res://tx/jump_r.png" id="3_k0aba"]
 [ext_resource type="Texture2D" uid="uid://c6s4ph7xc2uo3" path="res://tx/jump_l.png" id="3_ogw1n"]
 [ext_resource type="Texture2D" uid="uid://djpwdo5xnafy2" path="res://tx/walk_l.png" id="4_k0aba"]
 [ext_resource type="Texture2D" uid="uid://bfp8py7s2jt5q" path="res://tx/walk_r.png" id="5_ogw1n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wsqi"]
+atlas = ExtResource("2_0d0nc")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p53c1"]
+atlas = ExtResource("2_0d0nc")
+region = Rect2(0, 0, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e6tc2"]
 atlas = ExtResource("2_tqm6u")
@@ -148,6 +157,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_6wsqi")
+}],
+"loop": 1,
+"name": &"glid_l",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p53c1")
+}],
+"loop": 1,
+"name": &"glid_r",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_e6tc2")
 }, {
 "duration": 1.0,
@@ -284,7 +309,7 @@ _sprite = NodePath("MainCharacterSprite")
 position = Vector2(0, -162)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_dseeu")
-animation = &"idle"
+animation = &"glid_r"
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=1120319278]
 position = Vector2(-17, -77.5)
