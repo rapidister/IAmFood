@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://boporhur7t20k"]
 
 [ext_resource type="Script" uid="uid://cuwgv04t660xy" path="res://sc/Hand.cs" id="1_u4p2i"]
-[ext_resource type="Texture2D" uid="uid://cogtrtsi3hgjo" path="res://tx/hand.png" id="2_cmdsa"]
+[ext_resource type="Texture2D" uid="uid://dyuqgcu3by1c7" path="res://tx/Illustration 20261206 10.png" id="2_cmdsa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
-size = Vector2(130, 176)
+size = Vector2(141, 773)
 
 [node name="Hand" type="Node2D" unique_id=2133182981 node_paths=PackedStringArray("_collisionArea")]
 script = ExtResource("1_u4p2i")
@@ -13,10 +13,10 @@ _collisionArea = NodePath("HandArea")
 [node name="HandArea" type="Area2D" parent="." unique_id=719672551]
 
 [node name="HandAreaCollision" type="CollisionShape2D" parent="HandArea" unique_id=595091890]
-position = Vector2(10, -17)
+position = Vector2(1.5, -386.5)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="HandSprite" type="Sprite2D" parent="." unique_id=717863798]
-position = Vector2(-113, 41)
-scale = Vector2(2, 2)
+position = Vector2(110, -500)
+scale = Vector2(0.25, 0.25275)
 texture = ExtResource("2_cmdsa")
