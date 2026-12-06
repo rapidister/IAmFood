@@ -46,7 +46,7 @@ position = Vector2(3627, 706)
 position = Vector2(3029, 546)
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
-position = Vector2(2807, 489)
+position = Vector2(3049, 205)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
 shape = SubResource("RectangleShape2D_5xbjy")
@@ -75,14 +75,27 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DeathScreenPanel" type="Panel" parent="DeathScreenLayer/DeathScreenControl" unique_id=650925717]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ResetLevelButton" type="Button" parent="DeathScreenLayer/DeathScreenControl/DeathScreenPanel" unique_id=914974069]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -25.0
+offset_right = 50.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Reset"
 
 [node name="FallingBottles" type="Node2D" parent="." unique_id=285924629]
 
