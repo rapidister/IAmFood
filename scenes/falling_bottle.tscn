@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5rgneqhwunb2" path="res://sc/FallingBottle.cs" id="1_t2fcm"]
 [ext_resource type="Texture2D" uid="uid://b1pnngpr3e524" path="res://tx/Unnamed.png" id="2_vy7xv"]
+[ext_resource type="Texture2D" uid="uid://o6xsrhc56b53" path="res://tx/exclamation_mark.png" id="3_uioq0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uioq0"]
 atlas = ExtResource("2_vy7xv")
@@ -18,12 +19,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="FallingBottle" type="Node2D" unique_id=2024023357 node_paths=PackedStringArray("_animatedSprite2D", "_collisionArea")]
+[node name="FallingBottle" type="Node2D" unique_id=2024023357 node_paths=PackedStringArray("_sprite", "_exclamationMarkSprite")]
 script = ExtResource("1_t2fcm")
-_animatedSprite2D = NodePath("AnimatedSprite2D")
-_collisionArea = NodePath("")
+_sprite = NodePath("FallingBottleSprite")
+_exclamationMarkSprite = NodePath("ExclamationMarkSprite")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1302980764]
+[node name="FallingBottleSprite" type="AnimatedSprite2D" parent="." unique_id=1302980764]
 position = Vector2(15, -106)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_l8vdh")
+
+[node name="ExclamationMarkSprite" type="Sprite2D" parent="." unique_id=1291985132]
+position = Vector2(3, 114.999985)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("3_uioq0")
