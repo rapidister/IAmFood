@@ -60,8 +60,12 @@ position = Vector2(5410, 831)
 [node name="Platform10" parent="PlatformsNode" unique_id=690527550 instance=ExtResource("2_rus8k")]
 position = Vector2(6177, 827)
 
+[node name="Platform11" parent="PlatformsNode" unique_id=623883517 instance=ExtResource("2_rus8k")]
+position = Vector2(6916, 840)
+_isShelfPlatform = false
+
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
-position = Vector2(3049, 205)
+position = Vector2(7125, 663)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
 position = Vector2(5139, 477)
@@ -136,5 +140,16 @@ _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallingBottles/FallingBottle2/FallingBottleTriggerArea" unique_id=1455522949]
 shape = SubResource("RectangleShape2D_rus8k")
 
+[node name="FallingBottle3" parent="FallingBottles" unique_id=186126263 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("3_rus8k")]
+position = Vector2(6582, 386)
+_level = NodePath("../..")
+_fallTriggerArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottles/FallingBottle3" unique_id=1808016434]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallingBottles/FallingBottle3/FallingBottleTriggerArea" unique_id=1207049813]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_rus8k")
+
 [node name="Food" parent="." unique_id=734736192 instance=ExtResource("7_pa8r4")]
-position = Vector2(3148, 706)
+position = Vector2(3747, 686)
