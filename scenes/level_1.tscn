@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="2_rus8k"]
 [ext_resource type="PackedScene" uid="uid://uoh8y4lv57n4" path="res://scenes/falling_platform.tscn" id="3_4nkto"]
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_rus8k"]
-[ext_resource type="PackedScene" uid="uid://cesu66exmpji2" path="res://scenes/main_character.tscn" id="4_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rus8k"]
 size = Vector2(20, 3000)
@@ -58,4 +58,4 @@ shape = SubResource("RectangleShape2D_5xbjy")
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=242302881]
 position = Vector2(35, 338)
 
-[node name="MainCharacter" parent="." unique_id=1139569023 instance=ExtResource("4_5xbjy")]
+[node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("4_5xbjy")]

@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://bnnjts6cbsd1s"]
+[gd_scene format=3 uid="uid://ch5njdvstffx8"]
 
 [ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_qsrgx"]
-[ext_resource type="PackedScene" uid="uid://cesu66exmpji2" path="res://scenes/main_character.tscn" id="2_2h6oo"]
+[ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="2_2h6oo"]
 [ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="3_x1x1l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
@@ -12,8 +12,6 @@ script = ExtResource("1_qsrgx")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
-
-[node name="MainCharacter" parent="." unique_id=1139569023 instance=ExtResource("2_2h6oo")]
 
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=391617948]
 
@@ -50,3 +48,5 @@ shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1903923410]
 position = Vector2(102, 486)
+
+[node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("2_2h6oo")]
