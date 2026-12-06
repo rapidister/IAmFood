@@ -3,6 +3,7 @@ using System;
 
 public partial class Level : Node2D
 {
+	private const int FELL_OUT_OF_THE_MAP_HEIGHT = 1000;
 	[Export] private Button _restartLevelButton;
 	[Export] private CanvasLayer _deathScreenLayer;
 	[Export] private Node2D _spawnPoint;
@@ -31,6 +32,12 @@ public partial class Level : Node2D
 	{
 		_mainCharacter.SetProcess(false);
 		_deathScreenLayer.Visible = true;
-		//TODO: call death animation
+		_mainCharacter.KillPlayer();
+	}
+
+	public override void _Process(double delta)
+	{
+		if (_mainCharacter.Position.Y > FELL_OUT_OF_THE_MAP_HEIGHT)
+			OnPlayerDeath();
 	}
 }

@@ -49,7 +49,7 @@ public partial class Hand : Node2D
 
 	private void CollisionAreaOnBodyEntered(Node2D body)
 	{
-		if (body is MainCharacter)
+		if (body is MainCharacter && _isActive)
 			_level.OnPlayerDeath();
 	}
 
