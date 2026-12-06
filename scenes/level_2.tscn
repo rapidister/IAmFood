@@ -24,8 +24,9 @@ _mainCharacter = NodePath("MainCharacter")
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1081434596]
 position = Vector2(210, 477)
 
-[node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("2_eqxsl")]
+[node name="MainCharacter" parent="." unique_id=1631294201 node_paths=PackedStringArray("_level") instance=ExtResource("2_eqxsl")]
 position = Vector2(-71, -123)
+_level = NodePath("..")
 
 [node name="DeathScreenLayer" type="CanvasLayer" parent="." unique_id=899787040]
 visible = false

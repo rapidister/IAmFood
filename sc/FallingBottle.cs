@@ -5,10 +5,8 @@ public partial class FallingBottle : Node2D
 {
     private const float DISAPPEAR_TIMER_DELAY = 3f;
 
-    [Export] private AnimatedSprite2D _animatedSprite2D;
     [Export] private Level _level;
     [Export] private Area2D _fallTriggerArea;
-    [Export] private Area2D _collisionArea;
     
     private Timer _disappearTimer = new Timer();
     private float _currentSpeed = 0;
@@ -18,8 +16,8 @@ public partial class FallingBottle : Node2D
 	
     public override void _Ready()
     {
+        Visible = false;
         _fallTriggerArea.BodyEntered += FallTriggerAreaOnBodyEntered;
-        _collisionArea.BodyEntered += CollisionAreaOnBodyEntered;
         
         AddChild(_disappearTimer);
         _disappearTimer.Timeout += FallTimerOnTimeout;
@@ -37,8 +35,7 @@ public partial class FallingBottle : Node2D
     {
         Vector2 position = Position;
 		
-        if (_isFalling)
-        {
+        if (_isFalling) {
             _currentSpeed += Math.Min(_fallSpeed * (float)delta, _maxSpeed);
             position.Y += _currentSpeed;
         }
@@ -58,8 +55,9 @@ public partial class FallingBottle : Node2D
 
     private void StartFalling(MainCharacter mainCharacter)
     {
+        Visible = true;
         _isFalling = true;
-        _disappearTimer.Start(5);
+        _disappearTimer.Start(DISAPPEAR_TIMER_DELAY);
         mainCharacter.hitByABottle(this);
     }
 	
