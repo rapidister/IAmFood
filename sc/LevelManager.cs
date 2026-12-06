@@ -6,6 +6,7 @@ public static class LevelManager
 	private static int _currentLevel = 0;
 	private static string[] _levels =
 	[
+		"res://scenes/level_2.tscn",
 		"res://scenes/level0.tscn",
 		"res://scenes/level_1.tscn"
 	];
