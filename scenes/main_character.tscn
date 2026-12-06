@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c6s4ph7xc2uo3" path="res://tx/jump_l.png" id="3_ogw1n"]
 [ext_resource type="Texture2D" uid="uid://djpwdo5xnafy2" path="res://tx/walk_l.png" id="4_k0aba"]
 [ext_resource type="Texture2D" uid="uid://bfp8py7s2jt5q" path="res://tx/walk_r.png" id="5_ogw1n"]
+[ext_resource type="Texture2D" uid="uid://bmhjiahr4sttl" path="res://tx/strike_r.png" id="6_0ltrl"]
 [ext_resource type="Script" uid="uid://muk4v7d5vobj" path="res://scenes/MainCharacterCamera.cs" id="8_d3a2h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6wsqi"]
@@ -60,6 +61,22 @@ region = Rect2(1920, 1080, 1920, 1080)
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1jtw"]
 atlas = ExtResource("3_k0aba")
 region = Rect2(1920, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3rqm"]
+atlas = ExtResource("6_0ltrl")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vwlk"]
+atlas = ExtResource("6_0ltrl")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmtf4"]
+atlas = ExtResource("6_0ltrl")
+region = Rect2(3840, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb7vs"]
+atlas = ExtResource("6_0ltrl")
+region = Rect2(5760, 0, 1920, 1080)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hodpe"]
 atlas = ExtResource("4_k0aba")
@@ -222,6 +239,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_n3rqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vwlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmtf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb7vs")
+}],
+"loop": 0,
+"name": &"strike_r",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_hodpe")
 }, {
 "duration": 1.0,
@@ -310,7 +344,7 @@ _sprite = NodePath("MainCharacterSprite")
 position = Vector2(0, -162)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_dseeu")
-animation = &"glid_r"
+animation = &"strike_r"
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=1120319278]
 position = Vector2(-17, -77.5)
