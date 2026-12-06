@@ -199,7 +199,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dseeu"]
-size = Vector2(97, 137)
+size = Vector2(85, 196)
 
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1631294201 node_paths=PackedStringArray("_glidingProgressBar", "_sprite")]
 script = ExtResource("1_udfat")
@@ -207,14 +207,14 @@ _glidingProgressBar = NodePath("ProgressBar")
 _sprite = NodePath("MainCharacterSprite")
 
 [node name="MainCharacterSprite" type="AnimatedSprite2D" parent="." unique_id=159538677]
-position = Vector2(1, -132)
+position = Vector2(10, -110)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_dseeu")
-animation = &"jump"
-frame_progress = 0.9234928
+animation = &"walk"
+frame_progress = 0.7046819
 
 [node name="MainCharacterCollision" type="CollisionShape2D" parent="." unique_id=1120319278]
-position = Vector2(-3.5, -69.5)
+position = Vector2(2.5, -99)
 shape = SubResource("RectangleShape2D_dseeu")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1550689101]
