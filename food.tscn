@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cmn7nws0ncv43"]
+
+[ext_resource type="Script" uid="uid://kr544akhx8fd" path="res://Food.cs" id="1_8txok"]
+[ext_resource type="Texture2D" uid="uid://ce5bl128n48yi" path="res://tx/idle.png" id="2_pohk7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5h11f"]
+size = Vector3(50, 75, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(50, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6vj8"]
+atlas = ExtResource("2_pohk7")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8piq"]
+atlas = ExtResource("2_pohk7")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fm71"]
+atlas = ExtResource("2_pohk7")
+region = Rect2(3840, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lu35j"]
+atlas = ExtResource("2_pohk7")
+region = Rect2(5760, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kktf7"]
+atlas = ExtResource("2_pohk7")
+region = Rect2(7680, 0, 1920, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pohk7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6vj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8piq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fm71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lu35j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kktf7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Food" type="Node2D" unique_id=734736192 node_paths=PackedStringArray("_animatedSprite")]
+script = ExtResource("1_8txok")
+_animatedSprite = NodePath("AnimatedSprite2D")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1246549225]
+mesh = SubResource("BoxMesh_5h11f")
+
+[node name="FoodBody" type="StaticBody2D" parent="." unique_id=742486942]
+
+[node name="FoodBodyCollision" type="CollisionShape2D" parent="FoodBody" unique_id=1916922610]
+shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1400767177]
+sprite_frames = SubResource("SpriteFrames_pohk7")
