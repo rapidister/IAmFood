@@ -34,6 +34,7 @@ public partial class MainCharacter : CharacterBody2D
     [Export] private double _bottlesKillTime = 0.2;
     private double _bottlesKillCurTime = 0;
     private FallingBottle _lastFallingBottle;
+    private bool _sweepAttackActive = false;
     
     
 	public override void _Ready()
@@ -42,7 +43,15 @@ public partial class MainCharacter : CharacterBody2D
 		_glidingProgressBar.Visible = false;
 		_glidingProgressBar.MaxValue = _startGlideTime;
 		_glidingProgressBar.Value = 0;
-		
+
+		_sprite.AnimationFinished += OnSpriteAnimationFinished;
+
+	}
+
+	private void OnSpriteAnimationFinished()
+	{
+		if (_sprite.Animation == "strike_r")
+			_sweepAttackActive = false;
 	}
 	public override void _Process(double delta)
 	{
@@ -57,9 +66,13 @@ public partial class MainCharacter : CharacterBody2D
 			if (Input.IsActionJustPressed("sweep_attack")) {
 				_hitByABottle = false;
 				_bottlesKillCurTime = 0;
-				GD.Print("lol");
 				// TODO: kill fallingBottle
 			}
+		}
+
+		if (Input.IsActionJustPressed("sweep_attack"))
+		{
+			_sweepAttackActive = true;
 		}
 	}
 
@@ -76,7 +89,12 @@ public partial class MainCharacter : CharacterBody2D
 		if (Input.IsActionPressed("right"))
 		{
 			dir = 1;
-			if(isOnFloor)
+			if (_sweepAttackActive)
+			{
+				_sprite.Play("strike_r");
+				GD.Print("lol");
+			}
+			else if(isOnFloor)
 				_sprite.Play("walk_r");
 			else if(_isGliding)
 				_sprite.Play("glid_r");
@@ -87,7 +105,12 @@ public partial class MainCharacter : CharacterBody2D
 		else if (Input.IsActionPressed("left"))
 		{
 			dir = -1;
-			if(isOnFloor)
+			if (_sweepAttackActive)
+			{
+				_sprite.Play("strike_r");
+				GD.Print("lol");
+			}
+			else if(isOnFloor)
 				_sprite.Play("walk_l");
 			else if(_isGliding)
 				_sprite.Play("glid_l");
@@ -95,8 +118,14 @@ public partial class MainCharacter : CharacterBody2D
 				_sprite.Play("jump_l");
 
 		}
-		else if(isOnFloor)
-			_sprite.Play("idle");
+		else
+		{
+			if(_sweepAttackActive)
+				_sprite.Play("strike_r");
+			else if (isOnFloor)
+				_sprite.Play("idle");
+			
+		}
 		
 
 		if (dir != 0)
