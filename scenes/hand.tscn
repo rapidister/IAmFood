@@ -13,10 +13,10 @@ _collisionArea = NodePath("HandArea")
 [node name="HandArea" type="Area2D" parent="." unique_id=719672551]
 
 [node name="HandAreaCollision" type="CollisionShape2D" parent="HandArea" unique_id=595091890]
-position = Vector2(10, -17)
+position = Vector2(0, -88)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="HandSprite" type="Sprite2D" parent="." unique_id=717863798]
-position = Vector2(-113, 41)
-scale = Vector2(2, 2)
+position = Vector2(-87, -58)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_cmdsa")

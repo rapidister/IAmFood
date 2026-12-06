@@ -3,6 +3,8 @@ using System;
 
 public partial class Food : Node2D
 {
+	private const int LAST_SPRITE_INDEX = 21;
+	[Export] private StaticBody2D _body;
 	[Export] private Area2D _getEatenArea;
 	[Export] private AnimatedSprite2D _sprites;
 	[Export] private AudioStreamPlayer2D _eggplantSorrowfullScream;
@@ -16,13 +18,17 @@ public partial class Food : Node2D
 		_getEatenArea.BodyEntered += GetEatenAreaOnBodyEntered;
 		_getEatenArea.BodyExited += GetEatenAreaOnBodyExited;
 		_currentSprite = _sprites.GetFrame();
-		
-		_sprites.AnimationLooped += OnAnimationFinished;
+
+		_sprites.AnimationFinished += OnAnimationFinished;
 	}
 	
 	private void OnAnimationFinished()
 	{
-		QueueFree();
+		_sprites.Stop();
+		_sprites.Frame = LAST_SPRITE_INDEX;
+		_body.QueueFree();
+		_getEatenArea.QueueFree();
+		
 	}
 
 	private void GetEatenAreaOnBodyExited(Node2D body)

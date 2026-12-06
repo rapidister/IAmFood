@@ -164,7 +164,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dn1f5")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"food_death",
 "speed": 5.0
 }]
@@ -172,8 +172,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
 size = Vector2(150, 200)
 
-[node name="Food" type="Node2D" unique_id=734736192 node_paths=PackedStringArray("_getEatenArea", "_sprites", "_eggplantSorrowfullScream")]
+[node name="Food" type="Node2D" unique_id=734736192 node_paths=PackedStringArray("_body", "_getEatenArea", "_sprites", "_eggplantSorrowfullScream")]
 script = ExtResource("1_af40f")
+_body = NodePath("FoodBody")
 _getEatenArea = NodePath("GetEatenArea")
 _sprites = NodePath("FoodSprites")
 _eggplantSorrowfullScream = NodePath("FoodAudioStreamPlayer")
