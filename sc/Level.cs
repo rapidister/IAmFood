@@ -22,4 +22,9 @@ public partial class Level : Node2D
 		if (body is MainCharacter)
 			LevelManager.ChangeLevel(this);
 	}
+
+	public void OnPlayerDeath()
+	{
+		LevelManager.Reset(this);
+	}
 }

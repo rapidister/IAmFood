@@ -15,6 +15,11 @@ public static class LevelManager
 		node.GetTree().ChangeSceneToFile(_levels[_currentLevel]);
 	}
 
+	public static void Reset(Node level)
+	{
+		level.GetTree().ChangeSceneToFile(_levels[_currentLevel]);
+	}
+
 	public static void ChangeLevel(Node level)
 	{
 		_currentLevel++;
