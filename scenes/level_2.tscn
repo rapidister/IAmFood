@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cco1nvcuayj0m"]
+
+[ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_pbc48"]
+[ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="2_eqxsl"]
+[ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="3_b4j7a"]
+[ext_resource type="PackedScene" uid="uid://uoh8y4lv57n4" path="res://scenes/falling_platform.tscn" id="4_b4j7a"]
+[ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="4_eqxsl"]
+[ext_resource type="PackedScene" uid="uid://cmn7nws0ncv43" path="res://scenes/food.tscn" id="6_wo48x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1y8me"]
+size = Vector2(40, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(25, 475)
+
+[node name="Level2" type="Node2D" unique_id=2074234871 node_paths=PackedStringArray("_restartLevelButton", "_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+script = ExtResource("1_pbc48")
+_restartLevelButton = NodePath("DeathScreenLayer/DeathScreenControl/DeathScreenPanel/ResetLevelButton")
+_deathScreenLayer = NodePath("DeathScreenLayer")
+_spawnPoint = NodePath("SpawnPoint")
+_endTriggerArea = NodePath("EndTriggerArea")
+_mainCharacter = NodePath("MainCharacter")
+
+[node name="SpawnPoint" type="Node2D" parent="." unique_id=1081434596]
+position = Vector2(210, 477)
+
+[node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("2_eqxsl")]
+position = Vector2(-71, -123)
+
+[node name="DeathScreenLayer" type="CanvasLayer" parent="." unique_id=899787040]
+visible = false
+
+[node name="DeathScreenControl" type="Control" parent="DeathScreenLayer" unique_id=1990853110]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathScreenPanel" type="Panel" parent="DeathScreenLayer/DeathScreenControl" unique_id=1964003419]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResetLevelButton" type="Button" parent="DeathScreenLayer/DeathScreenControl/DeathScreenPanel" unique_id=2131465378]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -25.0
+offset_right = 50.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Reset"
+
+[node name="EndTriggerArea" type="Area2D" parent="." unique_id=1969632598]
+position = Vector2(6424, 770)
+
+[node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=192660496]
+shape = SubResource("RectangleShape2D_1y8me")
+
+[node name="PlatformsNode" type="Node2D" parent="." unique_id=1729149273]
+
+[node name="Platform" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("3_b4j7a")]
+position = Vector2(247, 649)
+script = null
+
+[node name="Platform2" parent="PlatformsNode" unique_id=1612170715 instance=ExtResource("3_b4j7a")]
+position = Vector2(1148, 550)
+script = null
+
+[node name="Platform3" parent="PlatformsNode" unique_id=536851344 instance=ExtResource("3_b4j7a")]
+position = Vector2(2113, 667)
+script = null
+
+[node name="Platform4" parent="PlatformsNode" unique_id=1939919411 instance=ExtResource("3_b4j7a")]
+position = Vector2(3592, 1360)
+script = null
+
+[node name="FallingPlatform" parent="PlatformsNode" unique_id=386215086 instance=ExtResource("4_b4j7a")]
+position = Vector2(4422, 1215)
+
+[node name="FallingBottle" parent="." unique_id=2024023357 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("4_eqxsl")]
+position = Vector2(1000, 109)
+_level = NodePath("..")
+_fallTriggerArea = NodePath("FallingBottle1TriggerArea")
+
+[node name="FallingBottle1TriggerArea" type="Area2D" parent="FallingBottle" unique_id=131452789]
+
+[node name="FallingBottle1TriggerCollision" type="CollisionShape2D" parent="FallingBottle/FallingBottle1TriggerArea" unique_id=1183455433]
+position = Vector2(3.75, 232)
+shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="FallingBottle2" parent="." unique_id=215903985 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("4_eqxsl")]
+position = Vector2(1310, 103)
+_level = NodePath("..")
+_fallTriggerArea = NodePath("FallingBottle2TriggerArea")
+
+[node name="FallingBottle2TriggerArea" type="Area2D" parent="FallingBottle2" unique_id=610793410]
+
+[node name="FallingBottle2TriggerCollision" type="CollisionShape2D" parent="FallingBottle2/FallingBottle2TriggerArea" unique_id=432640473]
+position = Vector2(3.75, 232)
+shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="Food" parent="." unique_id=734736192 instance=ExtResource("6_wo48x")]
