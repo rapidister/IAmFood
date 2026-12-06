@@ -31,7 +31,7 @@ public partial class MainCharacter : CharacterBody2D
     [Export] private Level _level;
 
     private bool _hitByABottle = false;
-    [Export] private double _bottlesKillTime = 0.4;
+    [Export] private double _bottlesKillTime = 0.2;
     private double _bottlesKillCurTime = 0;
     private FallingBottle _lastFallingBottle;
     
