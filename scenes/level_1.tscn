@@ -64,6 +64,7 @@ position = Vector2(6177, 827)
 position = Vector2(3049, 205)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
+position = Vector2(5139, 477)
 shape = SubResource("RectangleShape2D_5xbjy")
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=242302881]

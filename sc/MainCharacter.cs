@@ -31,7 +31,7 @@ public partial class MainCharacter : CharacterBody2D
     [Export] private Level _level;
 
     private bool _hitByABottle = false;
-    [Export] private double _bottlesKillTime = 3;
+    [Export] private double _bottlesKillTime = 0.4;
     private double _bottlesKillCurTime = 0;
     private FallingBottle _lastFallingBottle;
     
@@ -57,6 +57,7 @@ public partial class MainCharacter : CharacterBody2D
 			if (Input.IsActionJustPressed("sweep_attack")) {
 				_hitByABottle = false;
 				_bottlesKillCurTime = 0;
+				GD.Print("lol");
 				// TODO: kill fallingBottle
 			}
 		}
