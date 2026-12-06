@@ -13,7 +13,7 @@ size = Vector2(100, 25)
 
 [node name="FallingPlatform" type="Node2D" unique_id=386215086 node_paths=PackedStringArray("_fallTrigger")]
 script = ExtResource("1_l3rcd")
-_fallTrigger = NodePath("FallingPlatformTriggerArea")
+_fallTrigger = NodePath("Area2D")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=501129012]
 mesh = SubResource("BoxMesh_5h11f")
@@ -24,7 +24,7 @@ mesh = SubResource("BoxMesh_5h11f")
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_bx8n8")
 
-[node name="FallingPlatformStaticBody" type="StaticBody2D" parent="." unique_id=278263547]
+[node name="FallingPlatformBody" type="StaticBody2D" parent="." unique_id=610526452]
 
-[node name="FallingPlatformCollision" type="CollisionShape2D" parent="FallingPlatformStaticBody" unique_id=1396003723]
+[node name="FallingPlatformCollision" type="CollisionShape2D" parent="FallingPlatformBody" unique_id=1396003723]
 shape = SubResource("RectangleShape2D_5h11f")
