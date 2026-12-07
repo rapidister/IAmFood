@@ -45,7 +45,6 @@ public partial class Food : Node2D
 
 	public override void _Process(double delta)
 	{
-		Console.WriteLine(_currentSprite);
 		if (_isPlayerInEatingRange && Input.IsActionJustPressed("eat")) {
 			_sprites.Play();
 			_sprites.SetFrameAndProgress(_currentSprite, _currentSprite);
