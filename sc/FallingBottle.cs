@@ -3,8 +3,12 @@ using System;
 
 public partial class FallingBottle : Node2D
 {
+    private const float BREAK_SOUND_HIGHEST_PITCH = 1.2f;
+    private const float BREAK_SOUND_LOWEST_PITCH = 0.8f;
+
     private const float DISAPPEAR_TIMER_DELAY = 3f;
 
+    [Export] private AudioStreamPlayer2D _glassBreakSound;
     [Export] private Level _level;
     [Export] private Area2D _fallingArea;
     [Export] private AnimatedSprite2D _sprite;
@@ -63,5 +67,10 @@ public partial class FallingBottle : Node2D
     public void Break()
     {
         _sprite.Play("break");
+        
+        RandomNumberGenerator random = new RandomNumberGenerator();
+
+        _glassBreakSound.PitchScale *= random.RandfRange(BREAK_SOUND_LOWEST_PITCH, BREAK_SOUND_HIGHEST_PITCH);
+        _glassBreakSound.Play();
     }
 }
