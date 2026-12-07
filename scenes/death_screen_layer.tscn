@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://d3gh6tj5w5ea6"]
 
 [ext_resource type="Script" uid="uid://cule02mrhqe0v" path="res://sc/DeathScreenLayer.cs" id="1_yha4l"]
-[ext_resource type="VideoStream" uid="uid://dtxqddtemdjyu" path="res://tx/DeathVideo.ogv" id="2_qivcw"]
 [ext_resource type="Texture2D" uid="uid://bjg11xs4ikntd" path="res://tx/main_menu_background.png" id="3_swhvi"]
 [ext_resource type="Texture2D" uid="uid://bhgvn862wjiqn" path="res://tx/restart_button.png" id="3_w7ff7"]
 [ext_resource type="Script" uid="uid://cbcxy011jee32" path="res://sc/LevelButton.cs" id="5_1xln5"]
 [ext_resource type="Texture2D" uid="uid://ckesrvnpy0ypx" path="res://tx/back_to_main_menu_button.png" id="5_7icpl"]
 [ext_resource type="Texture2D" uid="uid://ji4e62a5j88x" path="res://tx/game_logo.png" id="7_vnen0"]
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_1xln5"]
+file = "res://tx/DeathVideo.ogv"
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dseeu"]
 
@@ -49,7 +51,7 @@ offset_right = 100.03003
 offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("2_qivcw")
+stream = SubResource("VideoStreamTheora_1xln5")
 expand = true
 
 [node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=220707497]

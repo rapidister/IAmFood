@@ -3,7 +3,7 @@ using System;
 
 public static class LevelManager
 {
-	private const string EndCutscene = "res://scenes/end_cutscene_node.tscn";
+	private const string EndCutscene = "res://scenes/end_cutscene.tscn";
 
 	private static readonly string[] Levels = [
 		"res://scenes/level_0.tscn",

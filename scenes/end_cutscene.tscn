@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://canxnynp72e8k"]
+
+[ext_resource type="Script" uid="uid://beu6itixur7yd" path="res://sc/EndCutsceneNode.cs" id="1_2qehj"]
+[ext_resource type="VideoStream" uid="uid://bqrx21iyt8my" path="res://tx/EndCutscene.ogv" id="2_fhb1a"]
+
+[node name="EndCutscene" type="Control" unique_id=559102798 node_paths=PackedStringArray("_endCutscene")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2qehj")
+_endCutscene = NodePath("VideoStreamPlayer")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=715723905]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_fhb1a")
+expand = true
