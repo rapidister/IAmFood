@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="5_x1x1l"]
 [ext_resource type="Texture2D" uid="uid://0qe36l1f4qwm" path="res://tx/shift_button.png" id="6_xp8tn"]
 [ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://scenes/death_screen_layer.tscn" id="7_rhhhf"]
+[ext_resource type="Texture2D" uid="uid://dv71hq0mwokrw" path="res://tx/arrow.png" id="8_qjcqe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(40, 50)
@@ -98,3 +99,24 @@ texture = ExtResource("6_xp8tn")
 
 [node name="DeathScreenLayer" parent="." unique_id=1873807929 node_paths=PackedStringArray("_parent") instance=ExtResource("7_rhhhf")]
 _parent = NodePath("..")
+
+[node name="Arrows" type="Sprite2D" parent="." unique_id=1547432870]
+
+[node name="ArrowSprite" type="Sprite2D" parent="Arrows" unique_id=614827871]
+position = Vector2(4698, -173)
+texture = ExtResource("8_qjcqe")
+
+[node name="ArrowSprite2" type="Sprite2D" parent="Arrows" unique_id=1345685766]
+position = Vector2(5259.9995, -93.00012)
+rotation = 0.3316126
+texture = ExtResource("8_qjcqe")
+
+[node name="ArrowSprite3" type="Sprite2D" parent="Arrows" unique_id=1282351698]
+position = Vector2(5850, 87.00012)
+rotation = 0.5462881
+texture = ExtResource("8_qjcqe")
+
+[node name="ArrowSprite4" type="Sprite2D" parent="Arrows" unique_id=1557400869]
+position = Vector2(6252, 365.00012)
+rotation = 0.97563905
+texture = ExtResource("8_qjcqe")
