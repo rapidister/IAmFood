@@ -65,7 +65,7 @@ public partial class MainCharacter : CharacterBody2D
 			if (Input.IsActionJustPressed("sweep_attack")) {
 				_hitByABottle = false;
 				_bottlesKillCurTime = 0;
-				// TODO: kill fallingBottle
+				_lastFallingBottle.Break();
 			}
 		}
 
@@ -238,7 +238,7 @@ public partial class MainCharacter : CharacterBody2D
 	public void hitByABottle(FallingBottle fallingBottle)
 	{
 		if(_sprite.Animation == "strike_r")
-			return;
+			fallingBottle.Break();
 		_hitByABottle = true;
 		_lastFallingBottle = fallingBottle;
 	}
