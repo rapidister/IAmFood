@@ -20,7 +20,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rtw2f"]
 
-[node name="MainMenu" type="Control" unique_id=861384560 node_paths=PackedStringArray("_levelsButton")]
+[node name="MainMenu" type="Control" unique_id=861384560 node_paths=PackedStringArray("_levelsButton", "_creditsButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,6 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
 _levelsButton = [NodePath("ButtonContainer/Level1"), NodePath("ButtonContainer/Level2"), NodePath("ButtonContainer/Level3"), NodePath("ButtonContainer/Level4"), NodePath("ButtonContainer/Level5")]
+_creditsButton = NodePath("Credits")
 
 [node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=960533160]
 layout_mode = 0
@@ -114,5 +115,11 @@ texture = ExtResource("8_tbmy8")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=715249412]
 z_index = -1
-position = Vector2(586, 343)
+position = Vector2(586, 216)
 texture = ExtResource("9_jk1qb")
+
+[node name="Credits" type="Button" parent="." unique_id=1596491693]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Credits"

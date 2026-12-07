@@ -5,6 +5,7 @@ using System.Linq;
 public partial class MainMenu : Control
 {
 	[Export] private Button[] _levelsButton;
+	[Export] private Button _creditsButton;
 	public override void _Ready()
 	{
 		_levelsButton[0].Pressed += OnLevel1ButtonPressed;
@@ -12,6 +13,7 @@ public partial class MainMenu : Control
 		_levelsButton[2].Pressed += OnLevel3ButtonPressed;
 		_levelsButton[3].Pressed += OnLevel4ButtonPressed;
 		_levelsButton[4].Pressed += OnLevel5ButtonPressed;
+		_creditsButton.Pressed += CreditsButtonOnPressed;
 	}
 
 	private void OnLevel1ButtonPressed()
@@ -39,5 +41,8 @@ public partial class MainMenu : Control
 		LevelManager.StartLevel(this, 4);
 	}
 	
-	
+	private void CreditsButtonOnPressed()
+	{
+		LevelManager.GoToCredits(this);
+	}
 }

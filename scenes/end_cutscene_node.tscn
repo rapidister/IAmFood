@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://clvrf23i7wfn7"]
+[gd_scene format=3 uid="uid://oax625fm2y40"]
 
 [ext_resource type="Script" uid="uid://beu6itixur7yd" path="res://sc/EndCutsceneNode.cs" id="1_72h4f"]
 [ext_resource type="VideoStream" uid="uid://cm7fe2b3nawfh" path="res://tx/EndCutscene.ogv" id="2_bynpo"]

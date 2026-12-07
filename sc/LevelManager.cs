@@ -3,7 +3,9 @@ using System;
 
 public static class LevelManager
 {
-	private const string EndCutscene = "res://scenes/end_cutscene_node.tscn";
+	private const string Credits = "res://scenes/credits_node.tscn";
+	private const string EndCutscene = "res://scenes/end_cutscene.tscn";
+	private const string MAIN_MENU = "res://scenes/main_menu.tscn";
 
 	private static readonly string[] Levels = [
 		"res://scenes/level_0.tscn",
@@ -20,11 +22,16 @@ public static class LevelManager
 
 	public static void BackToMainMenu(Node level)
 	{
-		level.GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
+		level.GetTree().ChangeSceneToFile(MAIN_MENU);
 	}
 
 	public static void StartEndCutscene(Level level)
 	{
 		level.GetTree().ChangeSceneToFile(EndCutscene);
+	}
+
+	public static void GoToCredits(Node node)
+	{
+		node.GetTree().ChangeSceneToFile(Credits);
 	}
 }
