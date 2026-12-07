@@ -2,14 +2,32 @@
 
 [ext_resource type="Script" uid="uid://cule02mrhqe0v" path="res://sc/DeathScreenLayer.cs" id="1_yha4l"]
 [ext_resource type="VideoStream" uid="uid://dtxqddtemdjyu" path="res://tx/DeathVideo.ogv" id="2_qivcw"]
+[ext_resource type="Texture2D" uid="uid://bjg11xs4ikntd" path="res://tx/main_menu_background.png" id="3_swhvi"]
+[ext_resource type="Texture2D" uid="uid://bhgvn862wjiqn" path="res://tx/restart_button.png" id="3_w7ff7"]
+[ext_resource type="Script" uid="uid://cbcxy011jee32" path="res://sc/LevelButton.cs" id="5_1xln5"]
+[ext_resource type="Texture2D" uid="uid://ckesrvnpy0ypx" path="res://tx/back_to_main_menu_button.png" id="5_7icpl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dseeu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qwx5o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qct7o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c3mjw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_47wll"]
 
 [node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_deathAnimation", "_resetButton", "_backToMainMenuButton")]
 process_mode = 3
-visible = false
 script = ExtResource("1_yha4l")
 _deathAnimation = NodePath("DeathScreenControl/VideoStreamPlayer")
 _resetButton = NodePath("LevelRestartButton")
 _backToMainMenuButton = NodePath("BackToMainMenuButton")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2050331430]
+z_index = -1
+position = Vector2(586, 343)
+texture = ExtResource("3_swhvi")
 
 [node name="DeathScreenControl" type="Control" parent="." unique_id=1856572890]
 layout_mode = 3
@@ -32,39 +50,52 @@ grow_vertical = 2
 stream = ExtResource("2_qivcw")
 expand = true
 
-[node name="DeathScreenLayerColorRect" type="ColorRect" parent="." unique_id=1051161198]
-z_index = -1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.105882354, 0, 0.5176471, 1)
-
 [node name="LevelRestartButton" type="Button" parent="." unique_id=248064256]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -18.0
-offset_top = -15.5
-offset_right = 18.0
-offset_bottom = 15.5
+offset_left = -108.0
+offset_top = -177.0
+offset_right = 169.0
+offset_bottom = -55.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dseeu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_qwx5o")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qct7o")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_c3mjw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_47wll")
 text = "Restart"
 
-[node name="BackToMainMenuButton" type="Button" parent="." unique_id=624119351]
+[node name="LevelRestartButtonSprite" type="Sprite2D" parent="LevelRestartButton" unique_id=1367914852]
+position = Vector2(120.999985, 67)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_w7ff7")
+script = ExtResource("5_1xln5")
+
+[node name="BackToMainMenuButton" type="Button" parent="." unique_id=664297512]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -43.0
-offset_top = 22.0
-offset_right = 53.0
-offset_bottom = 53.0
+offset_left = -104.0
+offset_top = -33.0
+offset_right = 173.0
+offset_bottom = 89.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Main menu"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dseeu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_qwx5o")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qct7o")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_c3mjw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_47wll")
+text = "Restart"
+
+[node name="LevelRestartButtonSprite" type="Sprite2D" parent="BackToMainMenuButton" unique_id=1355736713]
+position = Vector2(120.999985, 67)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("5_7icpl")
+script = ExtResource("5_1xln5")
