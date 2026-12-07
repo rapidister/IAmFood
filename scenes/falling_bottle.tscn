@@ -61,9 +61,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d1li3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"break",
-"speed": 5.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -84,6 +84,8 @@ position = Vector2(15, -106)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_l8vdh")
 animation = &"break"
+frame = 6
+frame_progress = 1.0
 
 [node name="ExclamationMarkSprite" type="Sprite2D" parent="." unique_id=1291985132]
 position = Vector2(3, 114.999985)
