@@ -7,6 +7,7 @@ public static class LevelManager
 		"res://scenes/level_0.tscn",
 		"res://scenes/level_1.tscn",
 		"res://scenes/level_2.tscn",
+		"res://scenes/level_3.tscn",
 	];
 
 	public static void StartLevel(Node node, int levelI)
