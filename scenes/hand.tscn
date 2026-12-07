@@ -18,5 +18,5 @@ shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="HandSprite" type="Sprite2D" parent="." unique_id=717863798]
 position = Vector2(110, -500)
-scale = Vector2(0.25, 0.25275)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_cmdsa")
