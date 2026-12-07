@@ -7,7 +7,7 @@ public partial class MainCharacter : CharacterBody2D
 	[Export] private int _jumpPower = 800;
 	[Export] private int _initialSpeed = 180;
  	[Export] private int _fallSpeed = 1400;
-    [Export] private int _speed = 350;
+    [Export] private int _speed = 400;
     [Export] private int _maxSpeed = 600;
     [Export] private int _friction = 2600;
     [Export] private double _coyoteFramesTime = 0.11;
@@ -65,7 +65,7 @@ public partial class MainCharacter : CharacterBody2D
 			if (Input.IsActionJustPressed("sweep_attack")) {
 				_hitByABottle = false;
 				_bottlesKillCurTime = 0;
-				// TODO: kill fallingBottle
+				_lastFallingBottle.Break();
 			}
 		}
 
@@ -238,7 +238,7 @@ public partial class MainCharacter : CharacterBody2D
 	public void hitByABottle(FallingBottle fallingBottle)
 	{
 		if(_sprite.Animation == "strike_r")
-			return;
+			fallingBottle.Break();
 		_hitByABottle = true;
 		_lastFallingBottle = fallingBottle;
 	}

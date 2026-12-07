@@ -6,7 +6,6 @@ public partial class FallingBottle : Node2D
     private const float DISAPPEAR_TIMER_DELAY = 3f;
 
     [Export] private Level _level;
-    [Export] private Area2D _fallTriggerArea;
     [Export] private AnimatedSprite2D _sprite;
     [Export] private Sprite2D _exclamationMarkSprite;
     
@@ -20,7 +19,6 @@ public partial class FallingBottle : Node2D
     {
         _sprite.Visible = false;
         _exclamationMarkSprite.Visible = true;
-        _fallTriggerArea.BodyEntered += FallTriggerAreaOnBodyEntered;
         
         AddChild(_disappearTimer);
         _disappearTimer.Timeout += FallTimerOnTimeout;

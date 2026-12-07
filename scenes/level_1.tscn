@@ -160,7 +160,7 @@ position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="FallingBottle6" parent="FallingBottles" unique_id=1600560794 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("3_rus8k")]
-position = Vector2(6468, 569)
+position = Vector2(6476, 354)
 _level = NodePath("../..")
 _fallTriggerArea = NodePath("FallingBottleTriggerArea")
 
