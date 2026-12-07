@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://cule02mrhqe0v" path="res://sc/DeathScreenLayer.cs" id="1_yha4l"]
 [ext_resource type="VideoStream" uid="uid://dtxqddtemdjyu" path="res://tx/DeathVideo.ogv" id="2_qivcw"]
 
-[node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_deathAnimation", "_resetButton")]
+[node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_deathAnimation", "_resetButton", "_backToMainMenuButton")]
 process_mode = 3
 visible = false
 script = ExtResource("1_yha4l")
 _deathAnimation = NodePath("DeathScreenControl/VideoStreamPlayer")
-_resetButton = NodePath("DeathScreenControl/ResetLevelButton")
+_resetButton = NodePath("LevelRestartButton")
+_backToMainMenuButton = NodePath("BackToMainMenuButton")
 
 [node name="DeathScreenControl" type="Control" parent="." unique_id=1856572890]
 layout_mode = 3
@@ -31,21 +32,6 @@ grow_vertical = 2
 stream = ExtResource("2_qivcw")
 expand = true
 
-[node name="ResetLevelButton" type="Button" parent="DeathScreenControl" unique_id=140177774]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.5
-offset_top = -15.5
-offset_right = 32.5
-offset_bottom = 15.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Restart"
-
 [node name="DeathScreenLayerColorRect" type="ColorRect" parent="." unique_id=1051161198]
 z_index = -1
 anchors_preset = 15
@@ -54,3 +40,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.105882354, 0, 0.5176471, 1)
+
+[node name="LevelRestartButton" type="Button" parent="." unique_id=248064256]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -15.5
+offset_right = 18.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
+
+[node name="BackToMainMenuButton" type="Button" parent="." unique_id=624119351]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 22.0
+offset_right = 53.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Main menu"
