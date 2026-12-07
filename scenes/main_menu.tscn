@@ -112,3 +112,9 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("8_tbmy8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=715249412]
+
+[node name="Credits" type="Button" parent="." unique_id=1371113765]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Credits"
