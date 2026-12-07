@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b1pnngpr3e524" path="res://tx/Unnamed.png" id="2_vy7xv"]
 [ext_resource type="Texture2D" uid="uid://dtuvj1cey6c0v" path="res://tx/bottle_breaking.png" id="2_xxavq"]
 [ext_resource type="Texture2D" uid="uid://o6xsrhc56b53" path="res://tx/exclamation_mark.png" id="3_uioq0"]
+[ext_resource type="AudioStream" uid="uid://c6lw56nbmaqkp" path="res://tx/glass break.mp3" id="5_6pfyr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6pfyr"]
 atlas = ExtResource("2_xxavq")
@@ -74,8 +75,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="FallingBottle" type="Node2D" unique_id=2024023357 node_paths=PackedStringArray("_sprite", "_exclamationMarkSprite")]
+[node name="FallingBottle" type="Node2D" unique_id=2024023357 node_paths=PackedStringArray("_glassBreakSound", "_sprite", "_exclamationMarkSprite")]
 script = ExtResource("1_t2fcm")
+_glassBreakSound = NodePath("AudioStreamPlayer2D")
 _sprite = NodePath("FallingBottleSprite")
 _exclamationMarkSprite = NodePath("ExclamationMarkSprite")
 
@@ -83,11 +85,11 @@ _exclamationMarkSprite = NodePath("ExclamationMarkSprite")
 position = Vector2(15, -106)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_l8vdh")
-animation = &"break"
-frame = 6
-frame_progress = 1.0
 
 [node name="ExclamationMarkSprite" type="Sprite2D" parent="." unique_id=1291985132]
 position = Vector2(3, 114.999985)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("3_uioq0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1319232781]
+stream = ExtResource("5_6pfyr")
