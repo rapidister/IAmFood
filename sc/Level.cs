@@ -15,11 +15,6 @@ public partial class Level : Node2D
 		_mainCharacter.Position = _spawnPoint.Position;
 		_endTriggerArea.BodyEntered += EndTriggerAreaOnBodyEntered;
 	}
-
-	private void RestartLevelButtonOnPressed()
-	{
-		LevelManager.Reset(this);
-	}
 	
 	private void EndTriggerAreaOnBodyEntered(Node2D body)
 	{

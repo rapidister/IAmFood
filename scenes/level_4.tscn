@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://cdajaor7qydrs"]
+
+[ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_wom6i"]
+[ext_resource type="PackedScene" uid="uid://uoh8y4lv57n4" path="res://scenes/falling_platform.tscn" id="2_ycko3"]
+[ext_resource type="PackedScene" uid="uid://boporhur7t20k" path="res://scenes/hand.tscn" id="3_x7blo"]
+[ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="4_qsmat"]
+[ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://scenes/death_screen_layer.tscn" id="5_yk4f3"]
+[ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="6_ycko3"]
+[ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="7_x7blo"]
+[ext_resource type="PackedScene" uid="uid://cmn7nws0ncv43" path="res://scenes/food.tscn" id="8_qsmat"]
+[ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="9_yk4f3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp0rv"]
+size = Vector2(20, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmat"]
+size = Vector2(40, 50)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cp0rv"]
+load_path = "res://.godot/imported/background_l1.jpg-102267ce8bf4dc0be5c330a768f1ae23.ctex"
+
+[node name="Level4" type="Node2D" unique_id=1329224191 node_paths=PackedStringArray("_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+script = ExtResource("1_wom6i")
+_deathScreenLayer = NodePath("DeathScreenLayer")
+_spawnPoint = NodePath("SpawnPoint")
+_endTriggerArea = NodePath("EndTriggerArea")
+_mainCharacter = NodePath("MainCharacter")
+LevelI = 4
+
+[node name="FallingPlatforms" type="Node2D" parent="." unique_id=761600496]
+position = Vector2(-107, -78)
+
+[node name="FallingPlatform" parent="FallingPlatforms" unique_id=386215086 instance=ExtResource("2_ycko3")]
+
+[node name="FallingPlatform2" parent="FallingPlatforms" unique_id=1508741041 instance=ExtResource("2_ycko3")]
+position = Vector2(437, 15)
+
+[node name="FallingPlatform3" parent="FallingPlatforms" unique_id=257655515 instance=ExtResource("2_ycko3")]
+position = Vector2(1797, 41)
+
+[node name="FallingPlatform4" parent="FallingPlatforms" unique_id=1151875660 instance=ExtResource("2_ycko3")]
+position = Vector2(4231, 78)
+
+[node name="FallingPlatform5" parent="FallingPlatforms" unique_id=1450547604 instance=ExtResource("2_ycko3")]
+position = Vector2(5760, -12)
+
+[node name="FallingPlatform6" parent="FallingPlatforms" unique_id=1071462778 instance=ExtResource("2_ycko3")]
+position = Vector2(6303, -115)
+
+[node name="FallingPlatform7" parent="FallingPlatforms" unique_id=632378505 instance=ExtResource("2_ycko3")]
+position = Vector2(7676, -181)
+
+[node name="FallingPlatform8" parent="FallingPlatforms" unique_id=949793163 instance=ExtResource("2_ycko3")]
+position = Vector2(10533, 140)
+
+[node name="FallingPlatform10" parent="FallingPlatforms" unique_id=659363965 instance=ExtResource("2_ycko3")]
+position = Vector2(11889, 99)
+
+[node name="FallingPlatform12" parent="FallingPlatforms" unique_id=1380061802 instance=ExtResource("2_ycko3")]
+position = Vector2(12329, -89)
+
+[node name="FallingPlatform13" parent="FallingPlatforms" unique_id=275149199 instance=ExtResource("2_ycko3")]
+position = Vector2(15607, -189)
+
+[node name="FallingPlatform14" parent="FallingPlatforms" unique_id=326023837 instance=ExtResource("2_ycko3")]
+position = Vector2(16374, -181)
+
+[node name="Hands" type="Node2D" parent="." unique_id=1380392573]
+
+[node name="Hand3" parent="Hands" unique_id=35611079 node_paths=PackedStringArray("_level") instance=ExtResource("3_x7blo")]
+position = Vector2(14819, 230)
+_level = NodePath("../..")
+
+[node name="Hand4" parent="Hands" unique_id=951135965 node_paths=PackedStringArray("_level") instance=ExtResource("3_x7blo")]
+position = Vector2(3390, 497)
+_level = NodePath("../..")
+
+[node name="Bottles" type="Node2D" parent="." unique_id=1743330634]
+
+[node name="FallingBottle" parent="Bottles" unique_id=2024023357 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_qsmat")]
+position = Vector2(-94, -398)
+_level = NodePath("../..")
+_fallingArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="Bottles/FallingBottle" unique_id=1398954185]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottles/FallingBottle/FallingBottleTriggerArea" unique_id=361362293]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_cp0rv")
+
+[node name="FallingBottle2" parent="Bottles" unique_id=910131831 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_qsmat")]
+position = Vector2(1013, -302)
+_level = NodePath("../..")
+_fallingArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="Bottles/FallingBottle2" unique_id=806462316]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottles/FallingBottle2/FallingBottleTriggerArea" unique_id=2125413821]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_cp0rv")
+
+[node name="FallingBottle3" parent="Bottles" unique_id=171852820 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_qsmat")]
+position = Vector2(6219, -544)
+_level = NodePath("../..")
+_fallingArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="Bottles/FallingBottle3" unique_id=2124567387]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottles/FallingBottle3/FallingBottleTriggerArea" unique_id=760715633]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_cp0rv")
+
+[node name="FallingBottle6" parent="Bottles" unique_id=1945546509 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_qsmat")]
+position = Vector2(8753, -614)
+_level = NodePath("../..")
+_fallingArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="Bottles/FallingBottle6" unique_id=1944044187]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottles/FallingBottle6/FallingBottleTriggerArea" unique_id=1743323743]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_cp0rv")
+
+[node name="FallingBottle7" parent="Bottles" unique_id=925214510 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_qsmat")]
+position = Vector2(11182, -217)
+_level = NodePath("../..")
+_fallingArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="Bottles/FallingBottle7" unique_id=1522506354]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottles/FallingBottle7/FallingBottleTriggerArea" unique_id=32398546]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_cp0rv")
+
+[node name="FallingBottle8" parent="Bottles" unique_id=11037982 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_qsmat")]
+position = Vector2(16288, -442)
+_level = NodePath("../..")
+_fallingArea = NodePath("FallingBottleTriggerArea")
+
+[node name="FallingBottleTriggerArea" type="Area2D" parent="Bottles/FallingBottle8" unique_id=105926823]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottles/FallingBottle8/FallingBottleTriggerArea" unique_id=1152205334]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_cp0rv")
+
+[node name="SpawnPoint" type="Node2D" parent="." unique_id=1345617946]
+position = Vector2(-771, -219)
+
+[node name="DeathScreenLayer" parent="." unique_id=1873807929 node_paths=PackedStringArray("_parent") instance=ExtResource("5_yk4f3")]
+_parent = NodePath("..")
+
+[node name="platforms" type="Node2D" parent="." unique_id=640779762]
+
+[node name="Platform" parent="platforms" unique_id=1573584983 instance=ExtResource("6_ycko3")]
+position = Vector2(-704, -48)
+_isShelfPlatform = false
+
+[node name="Platform2" parent="platforms" unique_id=321294882 instance=ExtResource("6_ycko3")]
+position = Vector2(983, -7)
+
+[node name="Platform3" parent="platforms" unique_id=1355791473 instance=ExtResource("6_ycko3")]
+position = Vector2(2354, -3)
+
+[node name="Platform4" parent="platforms" unique_id=1603539149 instance=ExtResource("6_ycko3")]
+position = Vector2(3358, -77)
+_isShelfPlatform = false
+
+[node name="Platform5" parent="platforms" unique_id=2011172168 instance=ExtResource("6_ycko3")]
+position = Vector2(3358, -77)
+_isShelfPlatform = false
+
+[node name="Platform6" parent="platforms" unique_id=846081236 instance=ExtResource("6_ycko3")]
+position = Vector2(4981, -20)
+
+[node name="Platform7" parent="platforms" unique_id=1949720589 instance=ExtResource("6_ycko3")]
+position = Vector2(6851, -298)
+_isShelfPlatform = false
+
+[node name="Platform9" parent="platforms" unique_id=2057765309 instance=ExtResource("6_ycko3")]
+position = Vector2(8237, -337)
+
+[node name="Platform10" parent="platforms" unique_id=2067700037 instance=ExtResource("6_ycko3")]
+position = Vector2(9785, -26)
+_isShelfPlatform = false
+
+[node name="Platform11" parent="platforms" unique_id=1355499191 instance=ExtResource("6_ycko3")]
+position = Vector2(11162, 57)
+
+[node name="Platform12" parent="platforms" unique_id=218655688 instance=ExtResource("6_ycko3")]
+position = Vector2(12925, -158)
+
+[node name="Platform13" parent="platforms" unique_id=623507910 instance=ExtResource("6_ycko3")]
+position = Vector2(13958, -230)
+_isShelfPlatform = false
+
+[node name="Platform14" parent="platforms" unique_id=773242197 instance=ExtResource("6_ycko3")]
+position = Vector2(14791, -314)
+
+[node name="Platform15" parent="platforms" unique_id=1774060026 instance=ExtResource("6_ycko3")]
+position = Vector2(17038, -314)
+
+[node name="MainCharacter" parent="." unique_id=1631294201 node_paths=PackedStringArray("_level") instance=ExtResource("7_x7blo")]
+position = Vector2(-696, -588)
+_level = NodePath("..")
+
+[node name="Foods" type="Node2D" parent="." unique_id=1705259966]
+position = Vector2(4999, -41)
+
+[node name="Food" parent="Foods" unique_id=734736192 instance=ExtResource("8_qsmat")]
+
+[node name="Food2" parent="Foods" unique_id=244530139 instance=ExtResource("8_qsmat")]
+position = Vector2(6276, 86)
+
+[node name="Food3" parent="Foods" unique_id=1313955067 instance=ExtResource("8_qsmat")]
+position = Vector2(9836, -298)
+
+[node name="EndTriggerArea" type="Area2D" parent="." unique_id=829299613]
+position = Vector2(17279, -387)
+
+[node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=350712681]
+shape = SubResource("RectangleShape2D_qsmat")
+
+[node name="Background_L1" type="Parallax2D" parent="." unique_id=1725348916]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(730, -422)
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background_L1" unique_id=602392703]
+z_index = -3
+position = Vector2(-845, 506)
+texture = SubResource("CompressedTexture2D_cp0rv")
+offset = Vector2(2287, 250)
+
+[node name="Background_L2" type="Parallax2D" parent="." unique_id=2033607143]
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(730, -422)
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background_L2" unique_id=1676182962]
+z_index = -3
+position = Vector2(-772, 1108)
+texture = ExtResource("9_yk4f3")
+offset = Vector2(2287, 250)
