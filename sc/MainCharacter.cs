@@ -237,8 +237,11 @@ public partial class MainCharacter : CharacterBody2D
 
 	public void hitByABottle(FallingBottle fallingBottle)
 	{
-		if(_sprite.Animation == "strike_r")
+		if (_sprite.Animation == "strike_r")
+		{
 			fallingBottle.Break();
+			return;
+		}
 		_hitByABottle = true;
 		_lastFallingBottle = fallingBottle;
 	}
