@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bhgvn862wjiqn" path="res://tx/restart_button.png" id="3_w7ff7"]
 [ext_resource type="Script" uid="uid://cbcxy011jee32" path="res://sc/LevelButton.cs" id="5_1xln5"]
 [ext_resource type="Texture2D" uid="uid://ckesrvnpy0ypx" path="res://tx/back_to_main_menu_button.png" id="5_7icpl"]
+[ext_resource type="Texture2D" uid="uid://ji4e62a5j88x" path="res://tx/game_logo.png" id="7_vnen0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dseeu"]
 
@@ -19,10 +20,11 @@
 
 [node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_deathAnimation", "_resetButton", "_backToMainMenuButton")]
 process_mode = 3
+visible = false
 script = ExtResource("1_yha4l")
 _deathAnimation = NodePath("DeathScreenControl/VideoStreamPlayer")
-_resetButton = NodePath("LevelRestartButton")
-_backToMainMenuButton = NodePath("BackToMainMenuButton")
+_resetButton = NodePath("ButtonsContainer/LevelRestartButton")
+_backToMainMenuButton = NodePath("ButtonsContainer/BackToMainMenuButton")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=2050331430]
 z_index = -1
@@ -50,52 +52,45 @@ grow_vertical = 2
 stream = ExtResource("2_qivcw")
 expand = true
 
-[node name="LevelRestartButton" type="Button" parent="." unique_id=248064256]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -108.0
-offset_top = -177.0
-offset_right = 169.0
-offset_bottom = -55.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=220707497]
+offset_left = 13.0
+offset_top = 175.0
+offset_right = 313.0
+offset_bottom = 439.0
+
+[node name="LevelRestartButton" type="Button" parent="ButtonsContainer" unique_id=248064256]
+custom_minimum_size = Vector2(300, 130)
+layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_dseeu")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_qwx5o")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_qct7o")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_c3mjw")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_47wll")
 text = "Restart"
+script = ExtResource("5_1xln5")
 
-[node name="LevelRestartButtonSprite" type="Sprite2D" parent="LevelRestartButton" unique_id=1367914852]
+[node name="LevelRestartButtonSprite" type="Sprite2D" parent="ButtonsContainer/LevelRestartButton" unique_id=1367914852]
 position = Vector2(120.999985, 67)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("3_w7ff7")
-script = ExtResource("5_1xln5")
 
-[node name="BackToMainMenuButton" type="Button" parent="." unique_id=664297512]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -104.0
-offset_top = -33.0
-offset_right = 173.0
-offset_bottom = 89.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="BackToMainMenuButton" type="Button" parent="ButtonsContainer" unique_id=664297512]
+custom_minimum_size = Vector2(300, 130)
+layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_dseeu")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_qwx5o")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_qct7o")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_c3mjw")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_47wll")
 text = "Restart"
+script = ExtResource("5_1xln5")
 
-[node name="LevelRestartButtonSprite" type="Sprite2D" parent="BackToMainMenuButton" unique_id=1355736713]
+[node name="LevelRestartButtonSprite" type="Sprite2D" parent="ButtonsContainer/BackToMainMenuButton" unique_id=1355736713]
 position = Vector2(120.999985, 67)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("5_7icpl")
-script = ExtResource("5_1xln5")
+
+[node name="SpriteGameLogo" type="Sprite2D" parent="." unique_id=743600521]
+position = Vector2(720, 193)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("7_vnen0")
