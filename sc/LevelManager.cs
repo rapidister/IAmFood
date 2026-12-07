@@ -3,33 +3,25 @@ using System;
 
 public static class LevelManager
 {
-	private static int _currentLevel = 0;
 	private static string[] _levels = [
 		"res://scenes/level_0.tscn",
 		"res://scenes/level_1.tscn",
 		"res://scenes/level_2.tscn",
 	];
 
-	public static void Start(Node node)
+	public static void StartLevel(Node node, int levelI)
 	{
-		node.GetTree().ChangeSceneToFile(_levels[_currentLevel]);
+		node.GetTree().ChangeSceneToFile(_levels[levelI]);
 	}
 
-	public static void Reset(Node level)
+	public static void Reset(Level level)
 	{
-		level.GetTree().ChangeSceneToFile(_levels[_currentLevel]);
+		level.GetTree().ChangeSceneToFile(_levels[level.LevelI]);
 	}
 
-	public static void ChangeLevel(Node level)
+	public static void BackToMainMenu(Node level)
 	{
-		_currentLevel++;
-		if (_currentLevel > _levels.Length)
-		{
-			//TODO: win
-		}
-		else
-		{
-			level.GetTree().ChangeSceneToFile(_levels[_currentLevel]);
-		}
+		level.GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
+		
 	}
 }

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://diw3aplrxtpgj" path="res://sc/MainMenu.cs" id="1_l6cm7"]
 
-[node name="MainMenu" type="Control" unique_id=861384560 node_paths=PackedStringArray("_startGameButton")]
+[node name="MainMenu" type="Control" unique_id=861384560 node_paths=PackedStringArray("_levelsButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,27 +10,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
-_startGameButton = NodePath("MainMenuPanel/StartGameButton")
+_levelsButton = [NodePath("LevelsButtonsContainer/Level_1"), NodePath("LevelsButtonsContainer/Level_2"), NodePath("LevelsButtonsContainer/Level_3"), NodePath("LevelsButtonsContainer/Level_4"), NodePath("LevelsButtonsContainer/Level_5")]
 
-[node name="MainMenuPanel" type="Panel" parent="." unique_id=375534540]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="LevelsButtonsContainer" type="HBoxContainer" parent="." unique_id=1018029984]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 333.0
+offset_right = 733.0
+offset_bottom = 373.0
 
-[node name="StartGameButton" type="Button" parent="MainMenuPanel" unique_id=1518554378]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -25.0
-offset_right = 100.0
-offset_bottom = 25.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Start game"
+[node name="Level_1" type="Button" parent="LevelsButtonsContainer" unique_id=1382573932]
+layout_mode = 2
+text = "Level 1"
+
+[node name="Level_2" type="Button" parent="LevelsButtonsContainer" unique_id=2102603190]
+layout_mode = 2
+text = "Level 2"
+
+[node name="Level_3" type="Button" parent="LevelsButtonsContainer" unique_id=103612339]
+layout_mode = 2
+text = "Level 3"
+
+[node name="Level_4" type="Button" parent="LevelsButtonsContainer" unique_id=593373071]
+layout_mode = 2
+text = "Level 4"
+
+[node name="Level_5" type="Button" parent="LevelsButtonsContainer" unique_id=297098862]
+layout_mode = 2
+text = "Level 5"

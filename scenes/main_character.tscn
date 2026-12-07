@@ -375,6 +375,7 @@ _glidingProgressBar = NodePath("ProgressBar")
 _sprite = NodePath("MainCharacterSprite")
 
 [node name="MainCharacterSprite" type="AnimatedSprite2D" parent="." unique_id=159538677]
+z_index = 10
 position = Vector2(0, -162)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_dseeu")

@@ -9,6 +9,7 @@ public partial class Level : Node2D
 	[Export] private Node2D _spawnPoint;
 	[Export] private Area2D _endTriggerArea;
 	[Export] private MainCharacter _mainCharacter;
+	[Export] public int LevelI { get; private set;}
 
 	public override void _Ready()
 	{
@@ -25,7 +26,7 @@ public partial class Level : Node2D
 	private void EndTriggerAreaOnBodyEntered(Node2D body)
 	{
 		if (body is MainCharacter)
-			LevelManager.ChangeLevel(this);
+			LevelManager.BackToMainMenu(this);
 	}
 
 	public void OnPlayerDeath()
