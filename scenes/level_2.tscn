@@ -66,7 +66,7 @@ grow_vertical = 2
 text = "Reset"
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1969632598]
-position = Vector2(6403, 481)
+position = Vector2(11455, 1170)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=192660496]
 shape = SubResource("RectangleShape2D_1y8me")
@@ -76,30 +76,26 @@ shape = SubResource("RectangleShape2D_1y8me")
 [node name="FallingPlatformNode" type="Node2D" parent="PlatformsNode" unique_id=1892218061]
 
 [node name="FallingPlatform" parent="PlatformsNode/FallingPlatformNode" unique_id=386215086 instance=ExtResource("4_b4j7a")]
-position = Vector2(4401, 926)
+position = Vector2(1151, 637)
 
 [node name="FallingPlatform2" parent="PlatformsNode/FallingPlatformNode" unique_id=1798877906 instance=ExtResource("4_b4j7a")]
-position = Vector2(7041, 1159)
+position = Vector2(3975, 909)
 
 [node name="FallingPlatform3" parent="PlatformsNode/FallingPlatformNode" unique_id=988805632 instance=ExtResource("4_b4j7a")]
-position = Vector2(7468, 1098)
+position = Vector2(4483, 951)
 
 [node name="FallingPlatform4" parent="PlatformsNode/FallingPlatformNode" unique_id=902942934 instance=ExtResource("4_b4j7a")]
-position = Vector2(8590, 1035)
+position = Vector2(7238, 1344)
 
 [node name="FallingPlatform5" parent="PlatformsNode/FallingPlatformNode" unique_id=1332965950 instance=ExtResource("4_b4j7a")]
-position = Vector2(8978, 870)
+position = Vector2(7730, 1229)
 
 [node name="FallingPlatform6" parent="PlatformsNode/FallingPlatformNode" unique_id=1294047083 instance=ExtResource("4_b4j7a")]
-position = Vector2(10276, 1012)
+position = Vector2(8208, 1219)
 
 [node name="FallingPlatform7" parent="PlatformsNode/FallingPlatformNode" unique_id=1233667650 instance=ExtResource("4_b4j7a")]
 z_index = -1
-position = Vector2(10871, 946)
-
-[node name="FallingPlatform8" parent="PlatformsNode/FallingPlatformNode" unique_id=1822715219 instance=ExtResource("4_b4j7a")]
-z_index = -1
-position = Vector2(1076, 631)
+position = Vector2(10563, 1300)
 
 [node name="regularPlatformNode" type="Node2D" parent="PlatformsNode" unique_id=1925311180]
 
@@ -111,7 +107,7 @@ _isShelfPlatform = false
 position = Vector2(1863, 714)
 
 [node name="Platform4" parent="PlatformsNode/regularPlatformNode" unique_id=2099999991 instance=ExtResource("3_b4j7a")]
-position = Vector2(3569, 1069)
+position = Vector2(3316, 735)
 _isShelfPlatform = false
 
 [node name="Platform5" parent="PlatformsNode/regularPlatformNode" unique_id=173731043 instance=ExtResource("3_b4j7a")]
@@ -121,14 +117,17 @@ position = Vector2(5135, 891)
 position = Vector2(6540, 1263)
 _isShelfPlatform = false
 
-[node name="Platform7" parent="PlatformsNode/regularPlatformNode" unique_id=1573584983 instance=ExtResource("3_b4j7a")]
-position = Vector2(8043, 1074)
+[node name="Platform8" parent="PlatformsNode/regularPlatformNode" unique_id=619949523 instance=ExtResource("3_b4j7a")]
+position = Vector2(8860, 1247)
 
-[node name="Platform8" parent="PlatformsNode/regularPlatformNode" unique_id=1129118626 instance=ExtResource("3_b4j7a")]
-position = Vector2(11543, 1058)
+[node name="Platform10" parent="PlatformsNode/regularPlatformNode" unique_id=2117305856 instance=ExtResource("3_b4j7a")]
+position = Vector2(9781, 1248)
+
+[node name="Platform11" parent="PlatformsNode/regularPlatformNode" unique_id=318375726 instance=ExtResource("3_b4j7a")]
+position = Vector2(11284, 1281)
 
 [node name="FallingBottle" parent="." unique_id=2024023357 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("4_eqxsl")]
-position = Vector2(3594, 554)
+position = Vector2(2113, 227)
 _level = NodePath("..")
 _fallTriggerArea = NodePath("FallingBottle1TriggerArea")
 
@@ -139,7 +138,7 @@ position = Vector2(3.75, 232)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="FallingBottle2" parent="." unique_id=215903985 node_paths=PackedStringArray("_level", "_fallTriggerArea") instance=ExtResource("4_eqxsl")]
-position = Vector2(1929, 250)
+position = Vector2(3307, 526)
 _level = NodePath("..")
 _fallTriggerArea = NodePath("FallingBottle2TriggerArea")
 
