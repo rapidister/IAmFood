@@ -9,12 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="7_x7blo"]
 [ext_resource type="PackedScene" uid="uid://cmn7nws0ncv43" path="res://scenes/food.tscn" id="8_qsmat"]
 [ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="9_yk4f3"]
+[ext_resource type="Texture2D" uid="uid://cy1jq8y2wfwoc" path="res://tx/flag.png" id="10_cp0rv"]
+[ext_resource type="Texture2D" uid="uid://dv71hq0mwokrw" path="res://tx/arrow.png" id="11_rr1tt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cp0rv"]
 size = Vector2(20, 1000)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmat"]
-size = Vector2(40, 50)
+size = Vector2(40, 767)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cp0rv"]
 load_path = "res://.godot/imported/background_l1.jpg-102267ce8bf4dc0be5c330a768f1ae23.ctex"
@@ -219,6 +221,7 @@ position = Vector2(9836, -298)
 position = Vector2(17279, -387)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=350712681]
+position = Vector2(-10, -307.5)
 shape = SubResource("RectangleShape2D_qsmat")
 
 [node name="Background_L1" type="Parallax2D" parent="." unique_id=1725348916]
@@ -240,3 +243,27 @@ z_index = -3
 position = Vector2(-772, 1108)
 texture = ExtResource("9_yk4f3")
 offset = Vector2(2287, 250)
+
+[node name="FlagSprite" type="Sprite2D" parent="." unique_id=548948877]
+position = Vector2(17223, -509)
+texture = ExtResource("10_cp0rv")
+
+[node name="Arrows" type="Sprite2D" parent="." unique_id=1437880723]
+
+[node name="ArrowSprite" type="Sprite2D" parent="Arrows" unique_id=1136317038]
+position = Vector2(8644, -524)
+texture = ExtResource("11_rr1tt")
+
+[node name="ArrowSprite2" type="Sprite2D" parent="Arrows" unique_id=2126822814]
+position = Vector2(9144, -421)
+rotation = 0.3228859
+texture = ExtResource("11_rr1tt")
+
+[node name="ArrowSprite3" type="Sprite2D" parent="Arrows" unique_id=1078840441]
+position = Vector2(9521.001, -262)
+rotation = 0.6981317
+texture = ExtResource("11_rr1tt")
+
+[node name="ArrowSprite4" type="Sprite2D" parent="Arrows" unique_id=657654046]
+position = Vector2(15921, -393)
+texture = ExtResource("11_rr1tt")

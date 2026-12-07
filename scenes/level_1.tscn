@@ -5,10 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://scenes/death_screen_layer.tscn" id="6_fcfvj"]
+[ext_resource type="Texture2D" uid="uid://cy1jq8y2wfwoc" path="res://tx/flag.png" id="7_pa8r4"]
 [ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="8_15mv3"]
+[ext_resource type="Texture2D" uid="uid://dv71hq0mwokrw" path="res://tx/arrow.png" id="8_e3sih"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
-size = Vector2(100, 100)
+size = Vector2(68, 721)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rus8k"]
 size = Vector2(20, 1000)
@@ -61,6 +63,7 @@ position = Vector2(7256, 1294)
 position = Vector2(7384, 1218)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
+position = Vector2(107, -305.5)
 shape = SubResource("RectangleShape2D_5xbjy")
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=242302881]
@@ -127,7 +130,7 @@ position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
 [node name="FallingBottle6" parent="FallingBottles" unique_id=1600560794 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("3_rus8k")]
-position = Vector2(6476, 354)
+position = Vector2(6586, 509)
 _level = NodePath("../..")
 _fallingArea = NodePath("FallingBottleTriggerArea")
 
@@ -159,3 +162,23 @@ offset = Vector2(2287, 250)
 
 [node name="DeathScreenLayer" parent="." unique_id=1873807929 node_paths=PackedStringArray("_parent") instance=ExtResource("6_fcfvj")]
 _parent = NodePath("..")
+
+[node name="FlagSprite" type="Sprite2D" parent="." unique_id=631223212]
+position = Vector2(7445, 1092)
+texture = ExtResource("7_pa8r4")
+
+[node name="Arrows" type="Sprite2D" parent="." unique_id=1157953382]
+
+[node name="ArrowSprite" type="Sprite2D" parent="Arrows" unique_id=555498406]
+position = Vector2(5875.5, 454)
+texture = ExtResource("8_e3sih")
+
+[node name="ArrowSprite2" type="Sprite2D" parent="Arrows" unique_id=1252442639]
+position = Vector2(6402.5005, 554)
+rotation = 0.429351
+texture = ExtResource("8_e3sih")
+
+[node name="ArrowSprite3" type="Sprite2D" parent="Arrows" unique_id=559971642]
+position = Vector2(6829.5, 810.9998)
+rotation = 0.8045968
+texture = ExtResource("8_e3sih")

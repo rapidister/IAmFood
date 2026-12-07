@@ -8,9 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://0qe36l1f4qwm" path="res://tx/shift_button.png" id="6_xp8tn"]
 [ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://scenes/death_screen_layer.tscn" id="7_rhhhf"]
 [ext_resource type="Texture2D" uid="uid://dv71hq0mwokrw" path="res://tx/arrow.png" id="8_qjcqe"]
+[ext_resource type="Texture2D" uid="uid://cy1jq8y2wfwoc" path="res://tx/flag.png" id="9_jv3i5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
-size = Vector2(40, 50)
+size = Vector2(114, 599)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2h6oo"]
 load_path = "res://.godot/imported/background_l1.jpg-102267ce8bf4dc0be5c330a768f1ae23.ctex"
@@ -58,7 +59,7 @@ position = Vector2(685, 528)
 position = Vector2(1127, 575)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=1251003003]
-position = Vector2(5449, 65)
+position = Vector2(5412, -209.5)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1903923410]
@@ -121,3 +122,7 @@ texture = ExtResource("8_qjcqe")
 position = Vector2(6252, 365.00012)
 rotation = 0.97563905
 texture = ExtResource("8_qjcqe")
+
+[node name="FlagSprite" type="Sprite2D" parent="." unique_id=316840803]
+position = Vector2(6481, 462)
+texture = ExtResource("9_jv3i5")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://boporhur7t20k"]
 
 [ext_resource type="Script" uid="uid://cuwgv04t660xy" path="res://sc/Hand.cs" id="1_u4p2i"]
-[ext_resource type="Texture2D" uid="uid://dyuqgcu3by1c7" path="res://tx/Illustration 20261206 10.png" id="2_cmdsa"]
+[ext_resource type="Texture2D" uid="uid://dyuqgcu3by1c7" path="res://tx/hand.png" id="2_cmdsa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(141, 773)

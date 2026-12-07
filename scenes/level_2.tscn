@@ -7,9 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="4_eqxsl"]
 [ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://scenes/death_screen_layer.tscn" id="7_ne2mo"]
 [ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="7_y0kc7"]
+[ext_resource type="Texture2D" uid="uid://cy1jq8y2wfwoc" path="res://tx/flag.png" id="8_ne2mo"]
+[ext_resource type="Texture2D" uid="uid://dv71hq0mwokrw" path="res://tx/arrow.png" id="9_6cvei"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1y8me"]
-size = Vector2(40, 50)
+size = Vector2(40, 539)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(25, 475)
@@ -36,6 +38,7 @@ _level = NodePath("..")
 position = Vector2(10362, 285)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=192660496]
+position = Vector2(81, -196.5)
 shape = SubResource("RectangleShape2D_1y8me")
 
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=1729149273]
@@ -170,3 +173,19 @@ _fallingArea = NodePath("FallingBottle2TriggerArea")
 [node name="FallingBottle2TriggerCollision" type="CollisionShape2D" parent="FallingBottle5/FallingBottle2TriggerArea" unique_id=1308951120]
 position = Vector2(3.75, 232)
 shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="FlagSprite" type="Sprite2D" parent="." unique_id=345849371]
+position = Vector2(10396, 183)
+texture = ExtResource("8_ne2mo")
+
+[node name="Arrows" type="Sprite2D" parent="." unique_id=1498260153]
+
+[node name="ArrowSprite2" type="Sprite2D" parent="Arrows" unique_id=1912812645]
+position = Vector2(5289, 675)
+rotation = 0.3769911
+texture = ExtResource("9_6cvei")
+
+[node name="ArrowSprite" type="Sprite2D" parent="Arrows" unique_id=1612391982]
+position = Vector2(3616.0002, 605.00006)
+rotation = 0.4834562
+texture = ExtResource("9_6cvei")
