@@ -22,6 +22,7 @@ _deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
+LevelI = 1
 
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=730086383]
 
