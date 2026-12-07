@@ -4,6 +4,7 @@ using System;
 public partial class Level : Node2D
 {
 	private const int FELL_OUT_OF_THE_MAP_HEIGHT = 1650;
+	[Export] private bool _triggersEndCutscene = false;
 	[Export] private DeathScreenLayer _deathScreenLayer;
 	[Export] private Node2D _spawnPoint;
 	[Export] private Area2D _endTriggerArea;
@@ -18,7 +19,11 @@ public partial class Level : Node2D
 	
 	private void EndTriggerAreaOnBodyEntered(Node2D body)
 	{
-		if (body is MainCharacter)
+		if (body is not MainCharacter) return;
+		
+		if (_triggersEndCutscene)
+			LevelManager.StartEndCutscene(this);
+		else
 			LevelManager.BackToMainMenu(this);
 	}
 

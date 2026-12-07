@@ -21,6 +21,7 @@ load_path = "res://.godot/imported/background_l1.jpg-102267ce8bf4dc0be5c330a768f
 
 [node name="Level4" type="Node2D" unique_id=1329224191 node_paths=PackedStringArray("_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_wom6i")
+_triggersEndCutscene = true
 _deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
