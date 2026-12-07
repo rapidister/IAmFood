@@ -18,7 +18,7 @@ public partial class DeathScreenLayer : CanvasLayer
 
     private void ResetButtonOnPressed()
     {
-        LevelManager.Reset(_parent);
+        LevelManager.StartLevel(_parent, _parent.LevelI);
         Visible = false;
     }
 
