@@ -18,6 +18,7 @@ public partial class FallingBottle : Node2D
 	
     public override void _Ready()
     {
+        _sprite.Play("default");
         _sprite.Visible = false;
         _exclamationMarkSprite.Visible = true;
         
@@ -25,8 +26,6 @@ public partial class FallingBottle : Node2D
         
         AddChild(_disappearTimer);
         _disappearTimer.Timeout += FallTimerOnTimeout;
-        
-        //_animatedSprite2D.Play("idle");
     }
 
     public override void _Process(double delta)
