@@ -8,8 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://boporhur7t20k" path="res://scenes/hand.tscn" id="6_kmy7e"]
 [ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://death_screen_layer.tscn" id="7_fmu3g"]
 
-[node name="Level3" type="Node2D" unique_id=544314796]
+[node name="Level3" type="Node2D" unique_id=544314796 node_paths=PackedStringArray("_deathScreenLayer", "_spawnPoint", "_mainCharacter")]
 script = ExtResource("1_6p2dc")
+_deathScreenLayer = NodePath("DeathScreenLayer")
+_spawnPoint = NodePath("SpawnPoint")
+_mainCharacter = NodePath("MainCharacter")
 
 [node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("2_fmu3g")]
 
@@ -27,4 +30,7 @@ script = ExtResource("1_6p2dc")
 
 [node name="Hand" parent="Hands" unique_id=2133182981 instance=ExtResource("6_kmy7e")]
 
-[node name="DeathScreenLayer2" parent="." unique_id=1873807929 instance=ExtResource("7_fmu3g")]
+[node name="DeathScreenLayer" parent="." unique_id=1873807929 node_paths=PackedStringArray("_parent") instance=ExtResource("7_fmu3g")]
+_parent = NodePath("..")
+
+[node name="SpawnPoint" type="Node2D" parent="." unique_id=431272459]
