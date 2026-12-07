@@ -33,16 +33,19 @@ public partial class Food : Node2D
 
 	private void GetEatenAreaOnBodyExited(Node2D body)
 	{
-		_isPlayerInEatingRange = false;
+		if (body is MainCharacter)
+			_isPlayerInEatingRange = false;
 	}
 
 	private void GetEatenAreaOnBodyEntered(Node2D body)
 	{
-		_isPlayerInEatingRange = true;
+		if (body is MainCharacter)
+			_isPlayerInEatingRange = true;
 	}
 
 	public override void _Process(double delta)
 	{
+		Console.WriteLine(_currentSprite);
 		if (_isPlayerInEatingRange && Input.IsActionJustPressed("eat")) {
 			_sprites.Play();
 			_sprites.SetFrameAndProgress(_currentSprite, _currentSprite);
