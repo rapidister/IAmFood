@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="3_x1x1l"]
 [ext_resource type="Texture2D" uid="uid://cuqnoe4oobnf5" path="res://tx/wasd_buttons.png" id="5_5nv5w"]
 [ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="5_x1x1l"]
+[ext_resource type="Texture2D" uid="uid://0qe36l1f4qwm" path="res://tx/shift_button.png" id="6_xp8tn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(40, 50)
@@ -32,10 +33,10 @@ _isShelfPlatform = false
 
 [node name="Platform3" parent="PlatformsNode" unique_id=654081246 instance=ExtResource("3_x1x1l")]
 position = Vector2(4487, 77)
+_isShelfPlatform = false
 
 [node name="Platform4" parent="PlatformsNode" unique_id=1862840882 instance=ExtResource("3_x1x1l")]
 position = Vector2(3750, 153)
-_isShelfPlatform = false
 
 [node name="Platform5" parent="PlatformsNode" unique_id=266796387 instance=ExtResource("3_x1x1l")]
 position = Vector2(3032, 345)
@@ -123,3 +124,8 @@ offset = Vector2(2287, 250)
 position = Vector2(-56, 382)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_5nv5w")
+
+[node name="ShiftButtonSprite" type="Sprite2D" parent="." unique_id=801987777]
+position = Vector2(4663, -94)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_xp8tn")

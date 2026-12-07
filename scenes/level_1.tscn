@@ -22,6 +22,7 @@ _deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
+LevelI = 1
 
 [node name="PlatformsNode" type="Node2D" parent="." unique_id=730086383]
 
@@ -105,10 +106,9 @@ text = "Reset"
 
 [node name="FallingBottles" type="Node2D" parent="." unique_id=285924629]
 
-[node name="FallingBottle" parent="FallingBottles" unique_id=1661027612 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("3_rus8k")]
+[node name="FallingBottle" parent="FallingBottles" unique_id=1661027612 node_paths=PackedStringArray("_level") instance=ExtResource("3_rus8k")]
 position = Vector2(820, 140)
 _level = NodePath("../..")
-_fallingArea = NodePath("FallingBottleTriggerArea")
 
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottles/FallingBottle" unique_id=1896534651]
 
@@ -116,20 +116,18 @@ _fallingArea = NodePath("FallingBottleTriggerArea")
 position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
-[node name="FallingBottle2" parent="FallingBottles" unique_id=2024023357 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("3_rus8k")]
+[node name="FallingBottle2" parent="FallingBottles" unique_id=2024023357 node_paths=PackedStringArray("_level") instance=ExtResource("3_rus8k")]
 position = Vector2(1946, -11)
 _level = NodePath("../..")
-_fallingArea = NodePath("FallingBottleTriggerArea")
 
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottles/FallingBottle2" unique_id=1719243959]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallingBottles/FallingBottle2/FallingBottleTriggerArea" unique_id=1455522949]
 shape = SubResource("RectangleShape2D_rus8k")
 
-[node name="FallingBottle3" parent="FallingBottles" unique_id=186126263 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("3_rus8k")]
+[node name="FallingBottle3" parent="FallingBottles" unique_id=186126263 node_paths=PackedStringArray("_level") instance=ExtResource("3_rus8k")]
 position = Vector2(3046, 345)
 _level = NodePath("../..")
-_fallingArea = NodePath("FallingBottleTriggerArea")
 
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottles/FallingBottle3" unique_id=1808016434]
 
@@ -137,10 +135,9 @@ _fallingArea = NodePath("FallingBottleTriggerArea")
 position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
-[node name="FallingBottle4" parent="FallingBottles" unique_id=220402689 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("3_rus8k")]
+[node name="FallingBottle4" parent="FallingBottles" unique_id=220402689 node_paths=PackedStringArray("_level") instance=ExtResource("3_rus8k")]
 position = Vector2(4609, 254)
 _level = NodePath("../..")
-_fallingArea = NodePath("FallingBottleTriggerArea")
 
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottles/FallingBottle4" unique_id=362315120]
 
@@ -148,10 +145,9 @@ _fallingArea = NodePath("FallingBottleTriggerArea")
 position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
-[node name="FallingBottle5" parent="FallingBottles" unique_id=351249485 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("3_rus8k")]
+[node name="FallingBottle5" parent="FallingBottles" unique_id=351249485 node_paths=PackedStringArray("_level") instance=ExtResource("3_rus8k")]
 position = Vector2(4340, 234)
 _level = NodePath("../..")
-_fallingArea = NodePath("FallingBottleTriggerArea")
 
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottles/FallingBottle5" unique_id=209769339]
 
@@ -159,10 +155,9 @@ _fallingArea = NodePath("FallingBottleTriggerArea")
 position = Vector2(0, 100)
 shape = SubResource("RectangleShape2D_rus8k")
 
-[node name="FallingBottle6" parent="FallingBottles" unique_id=1600560794 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("3_rus8k")]
+[node name="FallingBottle6" parent="FallingBottles" unique_id=1600560794 node_paths=PackedStringArray("_level") instance=ExtResource("3_rus8k")]
 position = Vector2(6476, 354)
 _level = NodePath("../..")
-_fallingArea = NodePath("FallingBottleTriggerArea")
 
 [node name="FallingBottleTriggerArea" type="Area2D" parent="FallingBottles/FallingBottle6" unique_id=1969300628]
 
