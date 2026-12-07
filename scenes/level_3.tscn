@@ -20,6 +20,7 @@ _deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")
+LevelI = 3
 
 [node name="MainCharacter" parent="." unique_id=1631294201 node_paths=PackedStringArray("_level") instance=ExtResource("2_wae8j")]
 position = Vector2(-76, -977)
