@@ -36,7 +36,6 @@ public partial class MainCharacter : CharacterBody2D
     private FallingBottle _lastFallingBottle;
     private bool _sweepAttackActive = false;
     
-    
 	public override void _Ready()
 	{
 		_jumpBufferCurTime = _jumpBufferTime;
@@ -90,10 +89,7 @@ public partial class MainCharacter : CharacterBody2D
 		{
 			dir = 1;
 			if (_sweepAttackActive)
-			{
 				_sprite.Play("strike_r");
-				GD.Print("lol");
-			}
 			else if(isOnFloor)
 				_sprite.Play("walk_r");
 			else if(_isGliding)
@@ -106,10 +102,7 @@ public partial class MainCharacter : CharacterBody2D
 		{
 			dir = -1;
 			if (_sweepAttackActive)
-			{
 				_sprite.Play("strike_r");
-				GD.Print("lol");
-			}
 			else if(isOnFloor)
 				_sprite.Play("walk_l");
 			else if(_isGliding)
@@ -244,6 +237,8 @@ public partial class MainCharacter : CharacterBody2D
 
 	public void hitByABottle(FallingBottle fallingBottle)
 	{
+		if(_sprite.Animation == "strike_r")
+			return;
 		_hitByABottle = true;
 		_lastFallingBottle = fallingBottle;
 	}

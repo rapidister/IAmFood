@@ -202,3 +202,4 @@ shape = SubResource("RectangleShape2D_bx8n8")
 
 [node name="FoodAudioStreamPlayer" type="AudioStreamPlayer2D" parent="." unique_id=325792797]
 stream = ExtResource("3_370ap")
+volume_db = -20.0
