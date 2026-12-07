@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dy6i0oa0be2pf"]
+
+[ext_resource type="Script" uid="uid://cl8rtfuq7a3k6" path="res://sc/Level.cs" id="1_6p2dc"]
+[ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="2_fmu3g"]
+[ext_resource type="PackedScene" uid="uid://uoh8y4lv57n4" path="res://scenes/falling_platform.tscn" id="3_7ds5r"]
+[ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="4_liaj6"]
+[ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="5_b60u5"]
+[ext_resource type="PackedScene" uid="uid://boporhur7t20k" path="res://scenes/hand.tscn" id="6_kmy7e"]
+[ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://death_screen_layer.tscn" id="7_fmu3g"]
+
+[node name="Level3" type="Node2D" unique_id=544314796]
+script = ExtResource("1_6p2dc")
+
+[node name="MainCharacter" parent="." unique_id=1631294201 instance=ExtResource("2_fmu3g")]
+
+[node name="Platforms" type="Node2D" parent="." unique_id=2125357670]
+
+[node name="FallingPlatform" parent="Platforms" unique_id=386215086 instance=ExtResource("3_7ds5r")]
+
+[node name="Platform" parent="Platforms" unique_id=1573584983 instance=ExtResource("4_liaj6")]
+
+[node name="FallingBottles" type="Node2D" parent="." unique_id=1759133869]
+
+[node name="FallingBottle" parent="FallingBottles" unique_id=2024023357 instance=ExtResource("5_b60u5")]
+
+[node name="Hands" type="Node2D" parent="." unique_id=1902971106]
+
+[node name="Hand" parent="Hands" unique_id=2133182981 instance=ExtResource("6_kmy7e")]
+
+[node name="DeathScreenLayer2" parent="." unique_id=1873807929 instance=ExtResource("7_fmu3g")]

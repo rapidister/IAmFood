@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d3gh6tj5w5ea6"]
+
+[ext_resource type="Script" path="res://DeathScreenLayer.cs" id="1_hs03n"]
+
+[node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_resetButton")]
+process_mode = 3
+visible = false
+script = ExtResource("1_hs03n")
+_resetButton = NodePath("DeathScreenControl/DeathScreenPanel/ResetLevelButton")
+
+[node name="DeathScreenControl" type="Control" parent="." unique_id=1856572890]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathScreenPanel" type="Panel" parent="DeathScreenControl" unique_id=1567384942]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResetLevelButton" type="Button" parent="DeathScreenControl/DeathScreenPanel" unique_id=140177774]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.5
+offset_top = -15.5
+offset_right = 32.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
