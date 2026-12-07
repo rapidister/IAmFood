@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bfp8py7s2jt5q" path="res://tx/walk_r.png" id="5_ogw1n"]
 [ext_resource type="Texture2D" uid="uid://bmhjiahr4sttl" path="res://tx/strike_r.png" id="6_0ltrl"]
 [ext_resource type="Texture2D" uid="uid://6t5lru6twkwb" path="res://tx/strike_l.png" id="6_kvjf6"]
-[ext_resource type="Script" uid="uid://muk4v7d5vobj" path="res://scenes/MainCharacterCamera.cs" id="8_d3a2h"]
+[ext_resource type="Script" uid="uid://muk4v7d5vobj" path="res://sc/MainCharacterCamera.cs" id="8_d3a2h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6wsqi"]
 atlas = ExtResource("2_0d0nc")

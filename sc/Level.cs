@@ -4,7 +4,6 @@ using System;
 public partial class Level : Node2D
 {
 	private const int FELL_OUT_OF_THE_MAP_HEIGHT = 1650;
-	[Export] private Button _restartLevelButton;
 	[Export] private CanvasLayer _deathScreenLayer;
 	[Export] private Node2D _spawnPoint;
 	[Export] private Area2D _endTriggerArea;
@@ -15,7 +14,6 @@ public partial class Level : Node2D
 	{
 		_mainCharacter.Position = _spawnPoint.Position;
 		_endTriggerArea.BodyEntered += EndTriggerAreaOnBodyEntered;
-		_restartLevelButton.Pressed += RestartLevelButtonOnPressed;
 	}
 
 	private void RestartLevelButtonOnPressed()
@@ -31,7 +29,7 @@ public partial class Level : Node2D
 
 	public void OnPlayerDeath()
 	{
-		_mainCharacter.SetProcess(false);
+		ProcessMode = ProcessModeEnum.Disabled;
 		_deathScreenLayer.Visible = true;
 		_mainCharacter.KillPlayer();
 	}
