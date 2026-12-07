@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7iba0oeadt1r"
-path="res://.godot/imported/Illustration 20261207 3 menu background.png-97fd1d0d280f352b739fdc9153dac97f.ctex"
+uid="uid://bhgvn862wjiqn"
+path="res://.godot/imported/restart_button.png-4c402967110bb24a7f41ec69476823e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tx/Illustration 20261207 3 menu background.png"
-dest_files=["res://.godot/imported/Illustration 20261207 3 menu background.png-97fd1d0d280f352b739fdc9153dac97f.ctex"]
+source_file="res://tx/restart_button.png"
+dest_files=["res://.godot/imported/restart_button.png-4c402967110bb24a7f41ec69476823e5.ctex"]
 
 [params]
 
