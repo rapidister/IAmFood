@@ -4,7 +4,7 @@ using System;
 public partial class Level : Node2D
 {
 	private const int FELL_OUT_OF_THE_MAP_HEIGHT = 1650;
-	[Export] private CanvasLayer _deathScreenLayer;
+	[Export] private DeathScreenLayer _deathScreenLayer;
 	[Export] private Node2D _spawnPoint;
 	[Export] private Area2D _endTriggerArea;
 	[Export] private MainCharacter _mainCharacter;
@@ -25,8 +25,8 @@ public partial class Level : Node2D
 	public void OnPlayerDeath()
 	{
 		ProcessMode = ProcessModeEnum.Disabled;
-		_deathScreenLayer.Visible = true;
 		_mainCharacter.KillPlayer();
+		_deathScreenLayer.PlayDeathAnimation();
 	}
 
 	public override void _Process(double delta)
