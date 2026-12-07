@@ -5,6 +5,17 @@ public partial class DeathScreenLayer : CanvasLayer
 {
     [Export] private Button _resetButton;
     [Export] private Level _parent;
+
+    public override void _Ready()
+    {
+        _resetButton.Pressed += ResetButtonOnPressed;
+    }
+
+    private void ResetButtonOnPressed()
+    {
+        LevelManager.Reset(_parent);
+    }
+
     public override void _Process(double delta)
     {
         if (!Input.IsActionJustPressed("esc")) return;

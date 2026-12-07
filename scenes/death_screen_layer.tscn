@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://d3gh6tj5w5ea6"]
 
-[ext_resource type="Script" uid="uid://cule02mrhqe0v" path="res://DeathScreenLayer.cs" id="1_hs03n"]
+[ext_resource type="Script" uid="uid://cule02mrhqe0v" path="res://sc/DeathScreenLayer.cs" id="1_yha4l"]
 
 [node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_resetButton")]
 process_mode = 3
 visible = false
-script = ExtResource("1_hs03n")
+script = ExtResource("1_yha4l")
 _resetButton = NodePath("DeathScreenControl/DeathScreenPanel/ResetLevelButton")
 
 [node name="DeathScreenControl" type="Control" parent="." unique_id=1856572890]

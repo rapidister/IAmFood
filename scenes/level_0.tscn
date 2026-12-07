@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cuqnoe4oobnf5" path="res://tx/wasd_buttons.png" id="5_5nv5w"]
 [ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="5_x1x1l"]
 [ext_resource type="Texture2D" uid="uid://0qe36l1f4qwm" path="res://tx/shift_button.png" id="6_xp8tn"]
-[ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://death_screen_layer.tscn" id="7_rhhhf"]
+[ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://scenes/death_screen_layer.tscn" id="7_rhhhf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
 size = Vector2(40, 50)
@@ -14,8 +14,9 @@ size = Vector2(40, 50)
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2h6oo"]
 load_path = "res://.godot/imported/background_l1.jpg-102267ce8bf4dc0be5c330a768f1ae23.ctex"
 
-[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_spawnPoint", "_endTriggerArea", "_mainCharacter")]
+[node name="level0" type="Node2D" unique_id=1371587910 node_paths=PackedStringArray("_deathScreenLayer", "_spawnPoint", "_endTriggerArea", "_mainCharacter")]
 script = ExtResource("1_qsrgx")
+_deathScreenLayer = NodePath("DeathScreenLayer")
 _spawnPoint = NodePath("SpawnPoint")
 _endTriggerArea = NodePath("EndTriggerArea")
 _mainCharacter = NodePath("MainCharacter")

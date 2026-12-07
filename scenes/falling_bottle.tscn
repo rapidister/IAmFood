@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b1pnngpr3e524" path="res://tx/Unnamed.png" id="2_vy7xv"]
 [ext_resource type="Texture2D" uid="uid://dtuvj1cey6c0v" path="res://tx/bottle_breaking.png" id="2_xxavq"]
 [ext_resource type="Texture2D" uid="uid://o6xsrhc56b53" path="res://tx/exclamation_mark.png" id="3_uioq0"]
-[ext_resource type="AudioStream" uid="uid://c6lw56nbmaqkp" path="res://tx/glass break.mp3" id="5_6pfyr"]
+[ext_resource type="AudioStream" uid="uid://c6lw56nbmaqkp" path="res://audio/glass break.mp3" id="5_6pfyr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6pfyr"]
 atlas = ExtResource("2_xxavq")

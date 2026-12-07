@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dqflghcnhjl6t" path="res://scenes/platform.tscn" id="2_rus8k"]
 [ext_resource type="PackedScene" uid="uid://kx6rq5oi615o" path="res://scenes/falling_bottle.tscn" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://dvs1n258w03si" path="res://scenes/main_character.tscn" id="4_5xbjy"]
-[ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://death_screen_layer.tscn" id="6_fcfvj"]
+[ext_resource type="PackedScene" uid="uid://d3gh6tj5w5ea6" path="res://scenes/death_screen_layer.tscn" id="6_fcfvj"]
 [ext_resource type="Texture2D" uid="uid://dhfc4fjhmjegi" path="res://tx/background_l2.png" id="8_15mv3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
