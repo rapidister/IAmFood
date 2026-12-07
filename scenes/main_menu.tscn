@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://baaexbwhj8pp3"]
 
 [ext_resource type="Script" uid="uid://diw3aplrxtpgj" path="res://sc/MainMenu.cs" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://cbcxy011jee32" path="res://sc/LevelButton.cs" id="2_oa1go"]
 [ext_resource type="Texture2D" uid="uid://bi2miccggfbt1" path="res://tx/level1_button.png" id="2_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://be7nhepeho04q" path="res://tx/level2_button.png" id="3_oa1go"]
 [ext_resource type="Texture2D" uid="uid://1f7h5y8abjny" path="res://tx/level3_button.png" id="4_tbmy8"]
 [ext_resource type="Texture2D" uid="uid://v0f6mev478v0" path="res://tx/level4_button.png" id="5_jk1qb"]
 [ext_resource type="Texture2D" uid="uid://brt57o82rdjh1" path="res://tx/level5_button.png" id="6_5dd4i"]
+[ext_resource type="Texture2D" uid="uid://ji4e62a5j88x" path="res://tx/game_logo.png" id="8_tbmy8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l6cm7"]
 
@@ -29,10 +31,10 @@ _levelsButton = [NodePath("ButtonContainer/Level1"), NodePath("ButtonContainer/L
 
 [node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=960533160]
 layout_mode = 0
-offset_left = 408.0
-offset_top = 150.0
-offset_right = 708.0
-offset_bottom = 666.0
+offset_left = -15.0
+offset_top = 108.0
+offset_right = 285.0
+offset_bottom = 624.0
 
 [node name="Level1" type="Button" parent="ButtonContainer" unique_id=2033313442]
 custom_minimum_size = Vector2(300, 90)
@@ -42,6 +44,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_wu84c")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_8ln24")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rtw2f")
+script = ExtResource("2_oa1go")
 
 [node name="LevelButtonSprite" type="Sprite2D" parent="ButtonContainer/Level1" unique_id=184774089]
 position = Vector2(139, 57)
@@ -55,6 +58,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_wu84c")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_8ln24")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rtw2f")
+script = ExtResource("2_oa1go")
 
 [node name="LevelButtonSprite" type="Sprite2D" parent="ButtonContainer/Level2" unique_id=1859701942]
 position = Vector2(139, 57)
@@ -68,6 +72,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_wu84c")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_8ln24")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rtw2f")
+script = ExtResource("2_oa1go")
 
 [node name="LevelButtonSprite" type="Sprite2D" parent="ButtonContainer/Level3" unique_id=858821276]
 position = Vector2(139, 57)
@@ -81,6 +86,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_wu84c")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_8ln24")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rtw2f")
+script = ExtResource("2_oa1go")
 
 [node name="LevelButtonSprite" type="Sprite2D" parent="ButtonContainer/Level4" unique_id=834094247]
 position = Vector2(139, 57)
@@ -94,7 +100,13 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_wu84c")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_8ln24")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rtw2f")
+script = ExtResource("2_oa1go")
 
 [node name="LevelButtonSprite" type="Sprite2D" parent="ButtonContainer/Level5" unique_id=1415839084]
 position = Vector2(139, 57)
 texture = ExtResource("6_5dd4i")
+
+[node name="SpriteGameLogo" type="Sprite2D" parent="." unique_id=1805377464]
+position = Vector2(595, 195)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("8_tbmy8")
