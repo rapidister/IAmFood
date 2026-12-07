@@ -39,7 +39,7 @@ position = Vector2(1677, 575)
 _isShelfPlatform = false
 
 [node name="FallingPlatform" parent="PlatformsNode" unique_id=386215086 instance=ExtResource("3_4nkto")]
-position = Vector2(1201, 574)
+position = Vector2(1201, 534)
 
 [node name="Platform5" parent="PlatformsNode" unique_id=1573584983 instance=ExtResource("2_rus8k")]
 position = Vector2(3033, 830)
@@ -56,7 +56,7 @@ position = Vector2(4445, 778)
 _isShelfPlatform = false
 
 [node name="FallingPlatform2" parent="PlatformsNode" unique_id=1493249084 instance=ExtResource("3_4nkto")]
-position = Vector2(4927, 757)
+position = Vector2(4927, 716)
 
 [node name="Platform9" parent="PlatformsNode" unique_id=1988574990 instance=ExtResource("2_rus8k")]
 position = Vector2(5389, 755)
@@ -66,7 +66,7 @@ _isShelfPlatform = false
 position = Vector2(8055, 1530)
 
 [node name="FallingPlatform3" parent="PlatformsNode" unique_id=1830820967 instance=ExtResource("3_4nkto")]
-position = Vector2(7160, 1294)
+position = Vector2(7160, 1254)
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
 position = Vector2(8249, 1418)
