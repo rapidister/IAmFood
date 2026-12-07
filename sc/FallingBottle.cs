@@ -28,12 +28,6 @@ public partial class FallingBottle : Node2D
         //_animatedSprite2D.Play("idle");
     }
 
-    private void CollisionAreaOnBodyEntered(Node2D body)
-    {
-        //TODO: death animation
-        QueueFree();
-    }
-
     public override void _Process(double delta)
     {
         Vector2 position = Position;
@@ -68,5 +62,10 @@ public partial class FallingBottle : Node2D
     private void FallTimerOnTimeout()
     {
         QueueFree();
+    }
+
+    public void Break()
+    {
+        _sprite.Play("break");
     }
 }

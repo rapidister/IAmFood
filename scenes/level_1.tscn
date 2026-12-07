@@ -54,10 +54,10 @@ position = Vector2(5389, 755)
 _isShelfPlatform = false
 
 [node name="Platform11" parent="PlatformsNode" unique_id=623883517 instance=ExtResource("2_rus8k")]
-position = Vector2(7550, 1445)
+position = Vector2(7256, 1294)
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1949061055]
-position = Vector2(7750, 1345)
+position = Vector2(7384, 1218)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=2048292897]
 shape = SubResource("RectangleShape2D_5xbjy")
