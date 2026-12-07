@@ -49,7 +49,7 @@ public partial class MainCharacter : CharacterBody2D
 
 	private void OnSpriteAnimationFinished()
 	{
-		if (_sprite.Animation == "strike_r")
+		if (_sprite.Animation == "strike_r" || _sprite.Animation == "strike_l")
 			_sweepAttackActive = false;
 	}
 	public override void _Process(double delta)
@@ -102,7 +102,7 @@ public partial class MainCharacter : CharacterBody2D
 		{
 			dir = -1;
 			if (_sweepAttackActive)
-				_sprite.Play("strike_r");
+				_sprite.Play("strike_l");
 			else if(isOnFloor)
 				_sprite.Play("walk_l");
 			else if(_isGliding)
@@ -237,7 +237,7 @@ public partial class MainCharacter : CharacterBody2D
 
 	public void hitByABottle(FallingBottle fallingBottle)
 	{
-		if (_sprite.Animation == "strike_r")
+		if (_sprite.Animation == "strike_r" || _sprite.Animation == "strike_l")
 		{
 			fallingBottle.Break();
 			return;
