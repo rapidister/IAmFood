@@ -3,14 +3,15 @@
 [ext_resource type="Script" uid="uid://cule02mrhqe0v" path="res://sc/DeathScreenLayer.cs" id="1_yha4l"]
 [ext_resource type="VideoStream" uid="uid://dtxqddtemdjyu" path="res://tx/DeathVideo.ogv" id="2_qivcw"]
 
-[node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_resetButton")]
+[node name="DeathScreenLayer" type="CanvasLayer" unique_id=1873807929 node_paths=PackedStringArray("_deathAnimation", "_resetButton", "_backToMainMenuButton")]
 process_mode = 3
 visible = false
 script = ExtResource("1_yha4l")
+_deathAnimation = NodePath("DeathScreenControl/VideoStreamPlayer")
 _resetButton = NodePath("LevelRestartButton")
+_backToMainMenuButton = NodePath("BackToMainMenuButton")
 
 [node name="DeathScreenControl" type="Control" parent="." unique_id=1856572890]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

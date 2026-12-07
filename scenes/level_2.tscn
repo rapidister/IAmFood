@@ -33,7 +33,7 @@ position = Vector2(146, -194)
 _level = NodePath("..")
 
 [node name="EndTriggerArea" type="Area2D" parent="." unique_id=1969632598]
-position = Vector2(11455, 1170)
+position = Vector2(10362, 285)
 
 [node name="EndTriggerAreaCollision" type="CollisionShape2D" parent="EndTriggerArea" unique_id=192660496]
 shape = SubResource("RectangleShape2D_1y8me")
@@ -43,26 +43,26 @@ shape = SubResource("RectangleShape2D_1y8me")
 [node name="FallingPlatformNode" type="Node2D" parent="PlatformsNode" unique_id=1892218061]
 
 [node name="FallingPlatform" parent="PlatformsNode/FallingPlatformNode" unique_id=386215086 instance=ExtResource("4_b4j7a")]
-position = Vector2(1151, 637)
+position = Vector2(840, 489)
 
 [node name="FallingPlatform2" parent="PlatformsNode/FallingPlatformNode" unique_id=1798877906 instance=ExtResource("4_b4j7a")]
-position = Vector2(3975, 909)
+position = Vector2(3223, 696)
 
 [node name="FallingPlatform3" parent="PlatformsNode/FallingPlatformNode" unique_id=988805632 instance=ExtResource("4_b4j7a")]
-position = Vector2(4483, 951)
+position = Vector2(3906, 800)
 
 [node name="FallingPlatform4" parent="PlatformsNode/FallingPlatformNode" unique_id=902942934 instance=ExtResource("4_b4j7a")]
-position = Vector2(7238, 1344)
+position = Vector2(6268, 754)
 
 [node name="FallingPlatform5" parent="PlatformsNode/FallingPlatformNode" unique_id=1332965950 instance=ExtResource("4_b4j7a")]
-position = Vector2(7730, 1229)
+position = Vector2(6722, 556)
 
 [node name="FallingPlatform6" parent="PlatformsNode/FallingPlatformNode" unique_id=1294047083 instance=ExtResource("4_b4j7a")]
-position = Vector2(8208, 1219)
+position = Vector2(7200, 411)
 
 [node name="FallingPlatform7" parent="PlatformsNode/FallingPlatformNode" unique_id=1233667650 instance=ExtResource("4_b4j7a")]
 z_index = -1
-position = Vector2(10563, 1300)
+position = Vector2(9415, 354)
 
 [node name="regularPlatformNode" type="Node2D" parent="PlatformsNode" unique_id=1925311180]
 
@@ -71,30 +71,30 @@ position = Vector2(138, 378)
 _isShelfPlatform = false
 
 [node name="Platform3" parent="PlatformsNode/regularPlatformNode" unique_id=1196912131 instance=ExtResource("3_b4j7a")]
-position = Vector2(1863, 714)
+position = Vector2(1570, 607)
 
 [node name="Platform4" parent="PlatformsNode/regularPlatformNode" unique_id=2099999991 instance=ExtResource("3_b4j7a")]
-position = Vector2(3316, 735)
+position = Vector2(2501, 651)
 _isShelfPlatform = false
 
 [node name="Platform5" parent="PlatformsNode/regularPlatformNode" unique_id=173731043 instance=ExtResource("3_b4j7a")]
-position = Vector2(5135, 891)
+position = Vector2(4758, 777)
 
 [node name="Platform6" parent="PlatformsNode/regularPlatformNode" unique_id=483556338 instance=ExtResource("3_b4j7a")]
-position = Vector2(6540, 1263)
+position = Vector2(5685, 916)
 _isShelfPlatform = false
 
 [node name="Platform8" parent="PlatformsNode/regularPlatformNode" unique_id=619949523 instance=ExtResource("3_b4j7a")]
-position = Vector2(8860, 1247)
+position = Vector2(7847, 396)
 
 [node name="Platform10" parent="PlatformsNode/regularPlatformNode" unique_id=2117305856 instance=ExtResource("3_b4j7a")]
-position = Vector2(9781, 1248)
+position = Vector2(8642, 372)
 
 [node name="Platform11" parent="PlatformsNode/regularPlatformNode" unique_id=318375726 instance=ExtResource("3_b4j7a")]
-position = Vector2(11284, 1281)
+position = Vector2(10217, 384)
 
 [node name="FallingBottle" parent="." unique_id=2024023357 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_eqxsl")]
-position = Vector2(2113, 227)
+position = Vector2(1609, 303)
 _level = NodePath("..")
 _fallingArea = NodePath("FallingBottle1TriggerArea")
 
@@ -105,7 +105,7 @@ position = Vector2(3.75, 232)
 shape = SubResource("RectangleShape2D_5h11f")
 
 [node name="FallingBottle2" parent="." unique_id=215903985 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_eqxsl")]
-position = Vector2(3307, 526)
+position = Vector2(2591, 306)
 _level = NodePath("..")
 _fallingArea = NodePath("FallingBottle2TriggerArea")
 
@@ -137,3 +137,36 @@ offset = Vector2(2287, 250)
 
 [node name="DeathScreenLayer" parent="." unique_id=1873807929 node_paths=PackedStringArray("_parent") instance=ExtResource("7_ne2mo")]
 _parent = NodePath("..")
+
+[node name="FallingBottle3" parent="." unique_id=1142242272 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_eqxsl")]
+position = Vector2(4827, 510)
+_level = NodePath("..")
+_fallingArea = NodePath("FallingBottle2TriggerArea")
+
+[node name="FallingBottle2TriggerArea" type="Area2D" parent="FallingBottle3" unique_id=1578855669]
+
+[node name="FallingBottle2TriggerCollision" type="CollisionShape2D" parent="FallingBottle3/FallingBottle2TriggerArea" unique_id=1448866401]
+position = Vector2(3.75, 232)
+shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="FallingBottle4" parent="." unique_id=1094670691 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_eqxsl")]
+position = Vector2(6762, 296)
+_level = NodePath("..")
+_fallingArea = NodePath("FallingBottle2TriggerArea")
+
+[node name="FallingBottle2TriggerArea" type="Area2D" parent="FallingBottle4" unique_id=367133341]
+
+[node name="FallingBottle2TriggerCollision" type="CollisionShape2D" parent="FallingBottle4/FallingBottle2TriggerArea" unique_id=1575489146]
+position = Vector2(3.75, 232)
+shape = SubResource("RectangleShape2D_5h11f")
+
+[node name="FallingBottle5" parent="." unique_id=1287477359 node_paths=PackedStringArray("_level", "_fallingArea") instance=ExtResource("4_eqxsl")]
+position = Vector2(8721, 96)
+_level = NodePath("..")
+_fallingArea = NodePath("FallingBottle2TriggerArea")
+
+[node name="FallingBottle2TriggerArea" type="Area2D" parent="FallingBottle5" unique_id=1287270613]
+
+[node name="FallingBottle2TriggerCollision" type="CollisionShape2D" parent="FallingBottle5/FallingBottle2TriggerArea" unique_id=1308951120]
+position = Vector2(3.75, 232)
+shape = SubResource("RectangleShape2D_5h11f")
