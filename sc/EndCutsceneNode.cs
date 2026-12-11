@@ -13,6 +13,6 @@ public partial class EndCutsceneNode : Control
 
 	private void EndCutsceneOnFinished()
 	{
-		LevelManager.BackToMainMenu(this);
+		LevelManager.ToTheCredits(this);
 	}
 }
